@@ -1,8 +1,10 @@
 # Skope — documentation française
 
-**Skope 0.14.4** est une application locale, autonome et *offline-first* pour explorer les données Wikidata déjà indexées, préparer des scopes JSON, collecter des identifiants QID, extraire des enregistrements JSON complets et effectuer une réconciliation d'identités contrôlée par un humain.
+**Skope 0.15.0-alpha.1** est une application locale, autonome et *offline-first* pour explorer les données Wikidata déjà indexées, préparer des scopes JSON, collecter des identifiants QID, extraire des enregistrements JSON complets et effectuer une réconciliation d'identités contrôlée par un humain et préparer **l’enrichissement en lot des Kristals v11**, directement par la CLI Skope.
 
 > **Principe fondamental :** explorer un index n'est pas prouver un fait. Une suggestion de correspondance n'est pas une identité confirmée. Un dossier Kristal sélectionné n'est jamais modifié automatiquement.
+
+**Nouveau :** [Enrichissement des Kristals (FR)](Enrichissement-Kristals-FR). Ce parcours natif charge un portefeuille v11, recherche des Q/P dans l’index local, récupère des entités complètes depuis le dump vérifié et produit des **propositions**, pas des écritures canoniques. Il n’existe pas encore de tableau de bord Web pour ces opérations.
 
 ## Démarrer
 
@@ -14,6 +16,7 @@ Suivre [Démarrage rapide (français)](Demarrage-Rapide-FR). Le wiki technique c
 | --- | --- |
 | Installation et dépendances | [Installation](Installation) |
 | Utilisation de l'interface | [User Interface](User-Interface) |
+| Enrichissement de 104 Kristals v11 | [Enrichissement Kristals (FR)](Enrichissement-Kristals-FR) · [Portfolio Enrichment](Portfolio-Enrichment) |
 | Sélection de Kristal | [Kristal Workspaces](Kristal-Workspaces) |
 | Profils/scopes JSON | [Scope Recipes](Scope-Recipes) · [Scope Catalog](Scope-Catalog) |
 | Exploration des graphes | [Scope Explorer](Scope-Explorer) |

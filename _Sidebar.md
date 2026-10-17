@@ -1,4 +1,4 @@
-**Skope 0.14.4**
+**Skope 0.15.0-alpha.1**
 
 - [Home](Home)
 - [Accueil (FR)](Accueil-FR)
@@ -11,6 +11,9 @@
 - [User Interface](User-Interface)
 - [Workflows](Workflows)
 - [Kristal Workspaces](Kristal-Workspaces)
+- [Portfolio Enrichment](Portfolio-Enrichment)
+- [Portfolio CLI Reference](Portfolio-CLI-Reference)
+- [Enrichissement Kristals (FR)](Enrichissement-Kristals-FR)
 
 **Scopes and datasets**
 

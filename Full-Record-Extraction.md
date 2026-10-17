@@ -55,3 +55,10 @@ Preserved source JSON includes labels, descriptions, aliases, claims, ranks, qua
 - Changed profile/inventory/recipe on resume → start a separately reviewed operation.
 
 See [Configuration and Paths](Configuration-and-Paths), [Testing and Validation](Testing-and-Validation), [Safety and Provenance](Safety-and-Provenance).
+
+
+## 0.15.0-alpha.1: full-source acquisition for a Kristal portfolio
+
+The new **CLI** `skope portfolio acquire` is a second consumer of Skope's verified source-profile checks and random-access reader. It accepts QID seeds from a v11 Kristal portfolio working database, rather than requiring a prior Skope `massive.py` scope job. It writes separately hashed gzip JSONL chunks and a completed `snapshot-manifest.json` under its `--out` directory. Chunk-level resume requires matching selection, profile, source identity and hashes. There is **no fallback full dump scan** when the verified locator is missing.
+
+The indexed `discover` stage **does not** produce original Wikidata statements. Only full entities acquired from the verified dump can support claim-level proposals with `id`, `rank`, `qualifiers` and `references` (or a clearly marked unverified development fixture). See [Portfolio Enrichment](Portfolio-Enrichment) and [Portfolio CLI Reference](Portfolio-CLI-Reference).

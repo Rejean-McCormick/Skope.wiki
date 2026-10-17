@@ -1,4 +1,6 @@
-# User interface guide (0.14.4)
+# User interface guide (0.15.0-alpha.1)
+
+**Portfolio note:** The new bulk v11 Kristal enrichment flow has **no dedicated browser dashboard** in this alpha. Use [Portfolio Enrichment](Portfolio-Enrichment) via `python -m skope portfolio` or `Run_Portfolio_Prepare.cmd`. All controls below describe the existing browser UI.
 
 The local browser app organizes day-to-day research under **Scopes**, **Identity batches**, and **Graph explorer**, while the sidebar retains explicit configuration and data-acquisition tools.
 

@@ -12,9 +12,18 @@ Required SQLite tables: `entity`, `name`, `entity_edge`, `meta`. The `meta` tabl
 | Multi-pass catalog | `scopes/*.json` | `skope.scope-campaign/1.0`; passes selected independently |
 | Catho author orchestration | `scopes/catho-recognised-authors.json` | `skope.author-works-campaign/1.0` |
 | Full extraction | `config/extraction-profiles/*.json` | `skope.extraction-profile/draft-1`; source/selection/output/safety contracts |
+| v11 Kristal portfolio | `ZIP` or local project folder with `.kristal/v11/dik.project.json` and curated dictionaries | Read-only source for native `skope portfolio` |
 | Kristal workspace | `<workspace>/kristal.workspace.json` | `kristal.local-workspace/...`; read-only context |
 
 `contracts/scope.recipe.schema.json` is a draft contract, not a substitute for the stricter runtime validators.
+
+## Native portfolio formats (0.15.0-alpha.1)
+
+`portfolio.sqlite` stores projects, scoped `(namespace, KQ/KP)` lexemes, bounded search cache, tentative seeds and **Skope-local** documented mapping decisions; it is a working-state database, not a source authority. `inventory.json` stores counts and input SHA-256.
+
+`review-candidates.csv` contains listed Q/P candidates plus reviewer fields. `portfolio-selected-qids.jsonl`, `reviewed-mappings.jsonl` and `extraction-intent.json` describe the *intent* to fetch full data. `skope portfolio acquire` writes `part-NNNNNN.jsonl.gz` and matching `.manifest.json` with SHA-256 checks and a completed `snapshot-manifest.json` when all QIDs are retrieved.
+
+`propose` outputs `skope.portfolio-wikidata-claim-proposal/1.0` JSONL: namespace, KQ subject, external Q/P, optionally mapped KP, entire `full_source_claim`, statement `id`, rank and source identity. A second `.related-qids.jsonl` file contains **unapproved discovery seeds**; a `.report.json` gives totals. This format is **not** a Kristal v11 KA assertion schema. See [Portfolio Enrichment](Portfolio-Enrichment).
 
 ## Output: QID inventory
 

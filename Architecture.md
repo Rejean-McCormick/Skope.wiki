@@ -22,6 +22,26 @@ skope/api.py   (ThreadingHTTPServer)
   `-- export.py            ---> non-canonical EncyK proposal/large-scope plan ZIP
 ```
 
+## Native portfolio CLI (added in 0.15.0-alpha.1)
+
+The portfolio controller is **not** a browser endpoint. `python -m skope portfolio` dispatches via `skope/cli.py` to `skope/portfolio.py`:
+
+```text
+v11 ZIP / project folders  (READ ONLY)
+   |--- portfolio.inventory() ---> separate --work/portfolio.sqlite
+   |--- portfolio.discover()  ---> db.py / compact index (READ ONLY)
+   |--- suggest_drafts() / approve_review() ---> unverified or reviewer-attested seeds
+   |--- portfolio.acquire()  ---> extraction.py / fastio.py / verified full dump (READ ONLY)
+   |                                `-> source chunks + manifests in --out
+   `--- portfolio.propose()  ---> complete Wikidata claim proposals and related QIDs
+
+     [diK review / Authoring Kit publication: not integrated in this alpha]
+```
+
+The portfolio reuses existing source readers and verification rather than maintaining a separate Skope–diK bridge. Its working SQLite database stores input SHA-256 and index identity to prevent accidental mixing of runs. A Q/P candidate from the index does not establish a KQ/KP identity. The original Wikidata statement contains source qualifiers and references that the discovery index omits. **No portfolio operation writes canonical Kristal files.**
+
+For the release-specific contract see [Portfolio Enrichment](Portfolio-Enrichment).
+
 ## Logical layers
 
 **Read/query (`db.py`):** SQLite opened in `mode=ro` with required tables `entity`, `name`, `entity_edge`, `meta`; `meta.complete` must be true. Entity identifiers and compact edges are optimized for discovery and have no source `statement_id`.

@@ -16,9 +16,13 @@
 | QID jobs | `D:\EncyKlopedia\30_working\skope-large-scopes/<job>` | New working files |
 | Extraction jobs | `D:\EncyKlopedia\30_working\skope-extractions/<job>` | New working files |
 | Full-record evidence | `D:\EncyKlopedia\20_evidence\scope-snapshots/<scope>/wikidata-*` | New evidence snapshots |
+| Portfolio working state | `--work` argument (`portfolio.sqlite`, CSV, cached lookup and outputs) | New local files only, never a source corpus write |
+| `Run_Portfolio_Prepare.cmd` default | `<repo>/portfolio-work` | First-pass working CSV/state; choose another path for large jobs |
 | Identity decisions | `D:\EncyKlopedia\30_working\skope-reconciliation/<job>` | Separate reviewer decisions and reports |
 
 **Important:** paths in the bundled extraction profiles refer to a specific historical dump (`wikidata-20260922-all.json.bz2`) and manifest. They are *configuration examples*, **not proof that that dump exists on another installation**. Adapt profiles in a controlled manner only after matching the verified local source.
+
+**Portfolio prerequisites:** the existing compact index is used for discovery, while the already verified full dump and fast locator are needed for `skope portfolio acquire`. An installed extraction profile chooses that source; its filename/domain label does not filter the portfolio. Portfolio state pins the input source and index identity; change either and use a **new** work folder.
 
 ## Overrides
 

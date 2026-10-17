@@ -10,7 +10,14 @@ Skope exports are intentionally distinguished by purpose. Do not promote a graph
 | Catho results | Author campaign results | Matched/unresolved people, P50 links, inventory, provenance | Indexed discovery / roster research material |
 | Full-record evidence | Explicit extraction | `.jsonl.gz` parts, record SHA-256, part manifests, snapshot manifest | Source record preservation; not independent claim verification |
 | Single identity review ZIP | `/api/reconciliation/export.zip` | Decisions/audit/roster digest | Human review record, non-canonical |
+| Portfolio inventory/candidates | `skope portfolio inventory/prepare/review-csv` | `portfolio.sqlite`, source digest, review CSV | **Working, unverified** research; no accepted crosswalk |
+| Portfolio verified raw evidence | `skope portfolio acquire` | Source-checked `part-*.jsonl.gz`, chunk hashes, `snapshot-manifest.json` | Source-preserving evidence, not domain truth |
+| Portfolio claim proposals | `skope portfolio propose` | Full Wikidata claims JSONL, linked QID queue and report | **Non-canonical**; requires diK + Authoring Kit |
 | Batch identity review ZIP | `/api/reconciliation/batch/export.zip` | Triage, staged proposals and reviewer CSV | Candidate research material; later confirmation explicit |
+
+## Portfolio versus canonical publication
+
+Portfolio results preserve a source statement and its references but do **not** replace KQ/KP with Q/P, create a semantic KP where none was reviewed, or produce a published KA. A `lexical_only_unverified` draft seed must never become a diK `exactMatch` without independent review; even `review_attested` in Skope is a *working decision*, not a diK crosswalk write. There is no integrated Authoring Kit publication path yet. See [Portfolio Enrichment](Portfolio-Enrichment).
 
 ## Small-scope proposal contract
 

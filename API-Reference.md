@@ -1,6 +1,8 @@
-# Local HTTP API reference (0.14.4)
+# Local HTTP API reference (0.15.0-alpha.1)
 
 Base address: `http://127.0.0.1:8767`. The server uses Python `ThreadingHTTPServer`; it is **not** intended to be exposed publicly. All POST requests expect JSON (maximum request body **65,536 bytes**). Calls with a nonlocal Host, or a mismatched browser `Origin`, are rejected.
+
+**Note:** There are **no portfolio-specific HTTP endpoints** in alpha.1. `skope portfolio` is a CLI workflow; existing browser routes remain dedicated to scopes, extraction and identity campaigns. See [Portfolio CLI Reference](Portfolio-CLI-Reference).
 
 **Examples below are for a trusted local user**, not for public internet services. The exact response shape can contain more fields than listed here.
 

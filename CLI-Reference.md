@@ -32,7 +32,26 @@ python -m skope preview --db 'D:\EncyKlopedia\30_working\wikidata\wikidata.compa
 python -m skope export --db 'D:\EncyKlopedia\30_working\wikidata\wikidata.compact.sqlite' --recipe 'fixtures/demo.recipe.json' --out 'working-proposal.zip'
 ```
 
+## Native portfolio commands (0.15.0-alpha.1)
+
+```text
+python -m skope portfolio inventory       --input ZIP_OR_DIR --work DIR
+python -m skope portfolio prepare         --input ZIP_OR_DIR --work DIR --db INDEX --review-out CSV
+python -m skope portfolio status          --work DIR
+python -m skope portfolio discover        --work DIR --db INDEX
+python -m skope portfolio suggest-draft   --work DIR
+python -m skope portfolio review-csv      --work DIR --out CSV
+python -m skope portfolio approve-review  --work DIR --csv CSV
+python -m skope portfolio export-seeds    --work DIR --out DIR
+python -m skope portfolio acquire         --work DIR --db INDEX --profile ID --out DIR
+python -m skope portfolio propose         --work DIR --evidence DIR --out JSONL
+```
+
+The first two steps require the existing finalized compact index for discovery; verified *raw* acquisition requires the full dump, profile and random-access reader. The CSV and unverified draft seeds are not diK approvals. Full option tables, Windows examples and trust boundaries are in [Portfolio CLI Reference](Portfolio-CLI-Reference).
+
 ## Launcher differences
+
+For v11 batch preparation there is also `Run_Portfolio_Prepare.cmd`; it creates `portfolio-work/` and `review-candidates.csv` but does not extract full source or modify any Kristal.
 
 The included `Start_Skope.cmd` chooses `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`, passes a fixed `--db` (overriding `SKOPE_DB`) and prints the local UI URL. It checks whether `indexed_bzip2` imports; a failure warns the user that full-record extraction is blocked but does not necessarily prevent indexed exploration.
 

@@ -1,5 +1,21 @@
 # Frequently asked questions
 
+### Can Skope enrich 104 Kristals without a separate bridge?
+
+It now has a **native `skope portfolio` CLI** for preparing a v11 portfolio. It can inventory, discover candidates, acquire complete source records and produce **noncanonical** enrichment proposals. No separate Skope–diK bridge is required for those steps. The diK crosswalk approval and Authoring Kit publication integrations are **not** implemented in Skope. See [Portfolio Enrichment](Portfolio-Enrichment).
+
+### Does a unique label match mean Skope has approved a Wikidata QID?
+
+No. `suggest-draft` uses bounded exact name hits to produce **unverified** working seeds, and excludes `A-Kristal`. It never creates an approved `exactMatch` identity.
+
+### Can I enrich a Kristal directly from the compact SQLite index?
+
+Not with original claims and references. The index supports discovery; `portfolio acquire` needs a verified full dump, working source profile and fast random-access locator. It will not download the dump automatically.
+
+### Can I publish the new Kristals automatically from Skope 0.15?
+
+No. `propose` writes working full-claim proposals, not canonical KAs or new Kristal versions. diK and the Authoring Kit are still separate validation/publication steps.
+
 ### Does the ZIP install a complete Wikidata database?
 
 No. It contains code, configuration, fixtures and tests, but not the large finished SQLite index, full dump or access sidecars.
@@ -54,4 +70,4 @@ Not as configured. The service enforces loopback access and has no intended publ
 
 ### Which release is this wiki for?
 
-Source/backend release **0.14.4**; some distribution metadata and older README headings still mention earlier versions. See [Known Limitations](Known-Limitations).
+Source/backend release **0.15.0-alpha.1** (`pyproject.toml`: `0.15.0a1`). Historical README sections still mention older milestones. See [Known Limitations](Known-Limitations).

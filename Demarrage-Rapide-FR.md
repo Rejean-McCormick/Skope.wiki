@@ -1,4 +1,4 @@
-# Démarrage rapide — Skope 0.14.4
+# Démarrage rapide — Skope 0.15.0-alpha.1
 
 ## Installation Windows
 
@@ -22,6 +22,10 @@ Attendre qu'une collecte QID soit `completed`, choisir un profil d'extraction, e
 ## Pour la réconciliation Catho
 
 Activer le Kristal-Catho, sélectionner `catho-recognised-authors`, contrôler la liste des personnes, puis lancer explicitement la campagne si nécessaire. Pour une campagne déjà existante, ouvrir **Identity batches**, analyser les identités non résolues et exporter `human-review-template.csv`. Les suggestions sont *non confirmées*. Chaque confirmation exige la vérification humaine d'une source documentaire, son URL, une justification, un contrôle préalable et une attestation.
+
+## Nouveau : traiter un portefeuille v11
+
+Glisser ton ZIP v11 sur `Run_Portfolio_Prepare.cmd` (ou utiliser `python -m skope portfolio prepare`). Le programme crée un inventaire et un CSV de candidats **non approuvés**, sans modifier les Kristals. L’acquisition des fiches Wikidata et la préparation de propositions se font ensuite par la CLI avec une source vérifiée. Voir [Enrichissement des Kristals](Enrichissement-Kristals-FR).
 
 ## Vérifier la version
 

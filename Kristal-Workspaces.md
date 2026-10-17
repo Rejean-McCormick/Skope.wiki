@@ -20,6 +20,10 @@ Detection scans immediate child folders under `C:\mycode\Kristal\locals` (or `KR
 
 It does **not** launch a scope pass, an author campaign, a dump scan, a new fast index, or a canonical import. Running author campaigns capture the selected folder **at start**; switching the active UI selection cannot silently retarget an existing worker.
 
+## Portfolio work is different from activating one workspace
+
+Skope 0.15.0-alpha.1 can read **v11 archives or directory portfolios** using `python -m skope portfolio inventory/prepare`. This creates an isolated working SQLite state containing scoped `(namespace_id, KQ/KP)` identities and curated labels. It does not require clicking **Activate selected** 104 times, and it does not change any source Kristal. The portfolio function is **CLI only**. See [Portfolio Enrichment](Portfolio-Enrichment).
+
 ## Related API
 
 - `GET /api/kristals` — discovered list and active selection.

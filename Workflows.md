@@ -45,7 +45,19 @@ Select Catho Kristal → Check roster → explicit author campaign
 
 **Output:** audit-backed Skope-local identity decisions. No canonical write, no automatic second extraction.
 
-## E. Handoff a reviewed small scope
+## E. Enrich many v11 Kristals (native CLI)
+
+```text
+v11 ZIP → portfolio inventory → bounded/resumable index discovery
+  → optional UNVERIFIED draft seeds (never for A-Kristals), or reviewed CSV
+  → full Wikidata source extraction with verified dump/locator
+  → complete claim proposals + related QID discovery queue
+  → separate diK reconciliation / Authoring Kit publication (NOT YET INTEGRATED)
+```
+
+**Output:** Skope working evidence and fact proposals. Not an approved crosswalk, new KP/KA or updated Kristal. [Portfolio Enrichment](Portfolio-Enrichment) and [Portfolio CLI Reference](Portfolio-CLI-Reference) describe the native subcommands.
+
+## F. Handoff a reviewed small scope
 
 ```text
 Non-truncated scope preview → export proposal ZIP
@@ -55,4 +67,4 @@ Non-truncated scope preview → export proposal ZIP
 
 Never use the large-scope **plan** ZIP as if it contained a complete list of entities.
 
-Read the specific guide for each stage: [Scope Explorer](Scope-Explorer), [QID Collection](QID-Collection), [Full-Record Extraction](Full-Record-Extraction), [Batch Identity Review](Batch-Identity-Review), [Exports and Handoff](Exports-and-Handoff).
+Read the specific guide for each stage: [Scope Explorer](Scope-Explorer), [QID Collection](QID-Collection), [Full-Record Extraction](Full-Record-Extraction), [Batch Identity Review](Batch-Identity-Review), [Exports and Handoff](Exports-and-Handoff), [Portfolio Enrichment](Portfolio-Enrichment).

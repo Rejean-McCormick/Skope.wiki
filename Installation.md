@@ -23,6 +23,12 @@ This repository is **code-only**. It does **not** ship a Wikidata dump, the larg
 
 `indexed-bzip2` is optional for browsing but is normally required to **random-access** the configured `.bz2` dump. Installing it alone does **not** generate the existing locator and compression index that full extraction requires.
 
+## Optional: installing for native v11 portfolio enrichment
+
+The 0.15.0-alpha.1 distribution contains `skope/portfolio.py` and `Run_Portfolio_Prepare.cmd`. This is an **additional CLI workflow**, independent of the browser server. Drag a v11 Kristal ZIP onto the launcher for initial name discovery or follow the commands in [Portfolio Enrichment](Portfolio-Enrichment). On Windows, the batch launcher uses the existing finalized `D:` compact index and creates `portfolio-work` in the Skope folder.
+
+Full-source `acquire` still depends on the **matching verified dump and random-access locator/reader**; the wheel/ZIP does not include them. Portfolio enrichment does not publish new canonical Kristals.
+
 ## Cross-platform developer run
 
 ```bash

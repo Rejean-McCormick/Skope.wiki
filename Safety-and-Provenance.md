@@ -25,7 +25,19 @@ Therefore, **"read-only" applies to the external source and canon, not to all of
 | Full-record extraction | Source JSON bytes, record/part hashes, prior verified-manifest identifier | Independent source correctness or new 96 GiB rehash |
 | Batch ranking | Offline heuristic reasons and candidate order | Probability, identity certainty or approval |
 | Documented review | Human attestation, URL, note, audit/revision | Website content was read or checked by Skope |
+| Portfolio lexical lookup | Cached bounded matches against read-only index | Verified KQ↔Q or KP↔P identity |
+| Portfolio full claim | Source-checked complete raw entity and statement | Independent correctness of Wikidata claims or approval to publish |
 | Proposal ZIP | Working handoff and source fingerprint | Permission to publish, activate or change a canon |
+
+## Portfolio source and identity boundaries (0.15.0-alpha.1)
+
+- Portfolio inventory reads source v11 ZIP/folders without changing them; its operational state is `portfolio.sqlite` in a separate `--work` directory.
+- A bounded exact-label index match (`lexical_only_unverified`) is **not** an identity verification. Auto-suggestions skip `A-Kristal` and same-namespace collisions, but index results are bounded and never exhaustively prove uniqueness.
+- `approve-review` records independent reviewer/evidence/reason **attestation** for a listed candidate inside Skope only. It neither promotes diK crosswalks nor verifies third-party URLs online.
+- Verified full-entity acquisition reuses Skope dump/source checks and chunk checksums. A development JSONL fixture accepted by `propose` is labeled **unverified**, not production evidence.
+- Every full claim proposal remains noncanonical; raw `mainsnak`, qualifiers, references, statement ID, rank and source identity are preserved. Unknown KP remains unspecified, linked QIDs remain separate seeds, and no automatic Authoring Kit publication exists.
+
+See [Portfolio Enrichment](Portfolio-Enrichment) for the stage-by-stage guarantees.
 
 ## Three distinct identity protections
 

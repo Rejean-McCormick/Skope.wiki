@@ -54,3 +54,8 @@ The optional `test_density_dom.cjs` requires `jsdom` and `@napi-rs/canvas`, whic
 ## Licensing and deployment
 
 The project snapshot contains an **MIT License**. The Wikidata dump, Kristal workspaces, historical inventories and external documentary sources can have independent rights and privacy requirements; none of those datasets is bundled by the code's MIT grant.
+
+
+## Native portfolio development (0.15.0-alpha.1)
+
+Modify `skope/portfolio.py` and its dispatch in `skope/cli.py` for v11 portfolio enrichment; do **not** resurrect an independent bridge product. Preserve `(namespace_id, KQ/KP)` identity scope, SHA-256/input/index pins, resumable SQLite state, distinction between `lexical_only_unverified` and reviewer-attested seeds, and exact original Wikidata statement contents. Only `diK` and the Authoring Kit may qualify canonical crosswalk/publication in their respective contracts. The new tests are in `tests/test_portfolio_015.py`; run the full historical Python suite as well. See [Portfolio Enrichment](Portfolio-Enrichment).
