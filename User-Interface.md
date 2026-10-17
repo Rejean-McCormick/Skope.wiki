@@ -1,0 +1,32 @@
+# User interface guide (0.14.4)
+
+The local browser app organizes day-to-day research under **Scopes**, **Identity batches**, and **Graph explorer**, while the sidebar retains explicit configuration and data-acquisition tools.
+
+## Scopes / left sidebar
+
+**Active Kristal:** refresh, select and activate workspaces. **Scope catalog:** refresh valid JSON profiles, choose a pass and apply its settings. **Scope configuration:** inspect root QID, relation PIDs, direction, depth, budget, convergence and geography; collapsed by default in the compact dashboard. **Data acquisition:** explicit QID collection and full JSON extraction controls; also collapsed by default.
+
+## Scope Explorer
+
+**Open Scope Explorer** opens a large overlay. The primary tabs are:
+
+| Tab | Intended use |
+| --- | --- |
+| Graph | Visualize aggregated connectivity, density layers and an inspectable neighborhood |
+| Entities | Inspect included QIDs and the reasons they entered the preview |
+| Convergence | Review supported external candidates; explicit acceptance may change a **new preview** |
+| Manifest | Inspect/copy the validated working recipe |
+
+The graph is a schematic relationship layout, **not a spatial/geographic map**. Clicking **Calculate scope** recomputes the preview; it is not a mass job.
+
+## Identity batches
+
+Open the dedicated identity workspace for existing Catho campaign unresolved persons. **Batch analysis** is the default view. It provides a progress state, category filters (`Ranked suggestions`, `Needs review`, `No viable candidate`), pagination, staging of **unverified** proposals and an evidence ZIP including the human-review CSV. The separate per-person review remains available.
+
+**Validate CSV — dry run** checks input before the guarded **Confirm documented identities in batch** action. Neither action visits linked documentary websites.
+
+## Accessibility and state
+
+Overlays provide close controls and escape behavior. UI actions invoke the same server routes documented in [API Reference](API-Reference). API/backend status is authoritative: a browser notification alone does not establish successful extraction or confirmation. Refreshing the browser does not create a job.
+
+See [Workflows](Workflows), [Identity Reconciliation](Identity-Reconciliation) and [Batch Identity Review](Batch-Identity-Review).

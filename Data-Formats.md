@@ -1,0 +1,52 @@
+# Data model and file formats
+
+## Input: finalized discovery index
+
+Required SQLite tables: `entity`, `name`, `entity_edge`, `meta`. The `meta` table must declare `complete=1` (or equivalent recognized true value). `name.norm` is queried via an existing `idx_name_norm` index. Encoded identifiers map QID, PID and LID ranges to integer keys. `entity_edge` stores aggregate edge counts/ranks, *not* original Wikidata statement records.
+
+## Input: recipes and profiles
+
+| Format | Files | Description |
+| --- | --- | --- |
+| Traversal recipe | `scopes/*.json`, `fixtures/demo.recipe.json` | Root, direction, PIDs, depths, convergence, budget, geography |
+| Multi-pass catalog | `scopes/*.json` | `skope.scope-campaign/1.0`; passes selected independently |
+| Catho author orchestration | `scopes/catho-recognised-authors.json` | `skope.author-works-campaign/1.0` |
+| Full extraction | `config/extraction-profiles/*.json` | `skope.extraction-profile/draft-1`; source/selection/output/safety contracts |
+| Kristal workspace | `<workspace>/kristal.workspace.json` | `kristal.local-workspace/...`; read-only context |
+
+`contracts/scope.recipe.schema.json` is a draft contract, not a substitute for the stricter runtime validators.
+
+## Output: QID inventory
+
+One JSON object per line, sorted in numerical QID order, no duplicates:
+
+```json
+{"wikidata_qid":"Q192154"}
+```
+
+Persistent `state.sqlite` has selected/queue/status data for resumable traversal. It is operational state, not source evidence.
+
+## Output: source record evidence
+
+Full original Wikidata JSON objects are compressed into `part-000000.jsonl.gz` and subsequent parts. For each part, a manifest associates expected QIDs with record SHA-256, raw byte lengths and batch hash. `snapshot-manifest.json` records the source SHA-1 claim, inventory/profile/recipe hashes, record counts and part digests.
+
+`source_sha1` is the verified-manifest identifier; hashes of output bytes establish local integrity. Neither establishes external correctness of an entity's claims.
+
+## Output: Catho and identity work
+
+- `matched-people.jsonl` / `unresolved-people.jsonl`: local roster-to-QID matching state and recognition source context.
+- `author-work-links.jsonl`: aggregate P50 author→work links.
+- `decisions.sqlite`: human decisions, unverified batch proposals, append-only audit/revisions.
+- `batch-analysis.json`: ranked candidates and bucket classification, tagged with `source_roster_sha256`.
+- `batch-progress.json`: active/completed/failed analysis progress.
+- `human-review-template.csv`: editable reviewer input with a revision per person.
+
+## Terminology
+
+- **QID:** Wikidata item identifier, e.g. `Q16`.
+- **PID:** Wikidata property identifier, e.g. `P50`.
+- **Claim/source JSON:** original record content, unlike aggregated compact edges.
+- **Proposal:** working material awaiting review, not publishable canon.
+- **Attested confirmation:** reviewer states they checked identity evidence; Skope does not automatically validate the linked web pages.
+
+See [Exports and Handoff](Exports-and-Handoff), [API Reference](API-Reference), [Safety and Provenance](Safety-and-Provenance).
