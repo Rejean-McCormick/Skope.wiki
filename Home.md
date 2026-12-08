@@ -1,50 +1,53 @@
-# Skope Wiki
+# Skope Wiki — 1.0.0-rc.1
 
-**Skope 0.15.0-alpha.1** · Offline-first, local Wikidata discovery, scope exploration, QID inventories, full-record extraction, human-reviewed identity reconciliation, and **native Kristal portfolio enrichment**.
+> **December 7, 2026 snapshot update.** Skope 1.0.0-rc.1 retains the unified code candidate; the C2 source-first adapter distinguishes indexed discovery from actual full source evidence.
 
-> **Status:** standalone prototype / working research tool. Wikidata discovery output is **not** automatically a verified identity, an occurrence record, a statement-level proof, or a publishable Kristal canon.
+- [C2 Source Access and Evidence](C2-Source-Access-and-Evidence)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
 
-Skope connects to an **existing, finalized EncyK compact Wikidata SQLite index** without modifying it. You can search entities, define graph traversals as JSON recipes, preview networks and convergence candidates, run explicitly requested disk-backed QID collection jobs, and — provided that a verified dump and previously built random-access files are available — extract original Wikidata entity JSON records. Skope also supports a specialized Catho recognized-authors workflow and non-automatic identity review.
+**Release candidate:** `1.0.0-rc.1` (Skope `0.15.0-alpha.1` functionality + EncyK `0.14.0` code under `encyk/`). **Status: code-integrated research candidate, not yet qualified as a Windows production replacement.** The data volume, existing index and evidence remain on `D:\EncyKlopedia`; no automatic data migration occurs.
 
-Skope 0.15 adds a **native command-line portfolio workflow**, able to inventory v11 Kristals, discover bounded Wikidata Q/P candidates, acquire verified full statements and produce non-canonical fact proposals. This feature has **no dedicated browser dashboard yet**. See [Portfolio Enrichment](Portfolio-Enrichment) and [Portfolio CLI Reference](Portfolio-CLI-Reference).
+Skope provides a **local-only** research UI at `http://127.0.0.1:21140` and a Python CLI for bounded Wikidata discovery, scope exploration, QID collection, full-source extraction, identity review and v11 Kristal portfolio proposals. The bundled EncyK engine remains a distinct workflow within the same **source repository**, with a separate optional native EncyK Manager and an **explicit, noncanonical QID intake** action in the Skope browser.
 
-## Choose your workflow
+> A compact-index hit, a selected QID, a ranked candidate or a portfolio proposal is **not** a verified original Wikidata statement, a validated KQ↔Q/KP↔P identity, or a canonical Kristal fact. The EncyK pull imports a **completed inventory**, not full source evidence. Publishing to diK / Authoring Kit / Médiathèque is not automatic.
 
-| Goal | Start here | What you actually get |
+## What to do
+
+| Goal | Where to start | Boundary |
 | --- | --- | --- |
-| Start Skope locally | [Getting Started](Getting-Started) · [Installation](Installation) | Local browser interface on `127.0.0.1:8767` |
-| Understand the components | [Architecture](Architecture) | Data-flow and trust boundaries |
-| Enrich a portfolio of v11 Kristals | [Portfolio Enrichment](Portfolio-Enrichment) · [Portfolio CLI Reference](Portfolio-CLI-Reference) | Read-only inventory, tentative/reviewed identity seeds, verified full-source evidence and noncanonical proposals |
-| Select a Kristal workspace | [Kristal Workspaces](Kristal-Workspaces) | Read-only target context; **no** automatic job |
-| Create or import a topic | [Scope Recipes](Scope-Recipes) · [Scope Catalog](Scope-Catalog) | Validated traversal policy, not data |
-| Explore relationships | [Scope Explorer](Scope-Explorer) · [Geography](Geography) | Bounded, provisional graph preview |
-| Collect larger scopes | [QID Collection](QID-Collection) | Resumable list of identifiers, **not** original JSON |
-| Preserve full records | [Full-Record Extraction](Full-Record-Extraction) | Immutable-style evidence snapshot with original records and hashes |
-| Process Catho authors/works | [Catho Authors Campaign](Catho-Authors-Campaign) | Roster matches, work links, and opt-in extraction |
-| Review identity ambiguity | [Identity Reconciliation](Identity-Reconciliation) · [Batch Identity Review](Batch-Identity-Review) | Explicit, auditable human decisions |
-| Integrate with another system | [Exports and Handoff](Exports-and-Handoff) | Working proposals requiring downstream review |
-| Automate or debug | [API Reference](API-Reference) · [CLI Reference](CLI-Reference) · [Troubleshooting](Troubleshooting) | Loopback-only diagnostic and action interfaces |
+| Install and launch | [Installation](Installation) · [Getting Started](Getting-Started) | Requires an already-finalized compact SQLite index |
+| Understand the unified repository | [Architecture](Architecture) · [Versioning and Migration](Versioning-and-Migration) | Skope code and `encyk/` are colocated; source data remains external |
+| Use Skope in the browser | [User Interface](User-Interface) · [Workflows](Workflows) | Loopback-only; no unattended collection |
+| Run large QID or full JSON jobs | [QID Collection](QID-Collection) · [Full-Record Extraction](Full-Record-Extraction) | Separate, explicit operations; verified dump/locator required for full JSON |
+| Import a completed QID job into EncyK | [Unified EncyK Intake](Unified-EncyK-Intake) | Explicit confirmation; noncanonical, immutable receipt |
+| Launch the EncyK Manager | [Unified EncyK Intake](Unified-EncyK-Intake) · [Installation](Installation) | Requires explicitly verified Windows `D:` junctions |
+| Prepare v11 Kristal enrichment | [Portfolio Enrichment](Portfolio-Enrichment) · [Portfolio CLI](Portfolio-CLI-Reference) | CLI only; no approved identity/canon writes |
+| Review Catho identities | [Catho Authors Campaign](Catho-Authors-Campaign) · [Batch Identity Review](Batch-Identity-Review) | Human decisions and provenance, not publication |
+| Use the API and troubleshoot | [API Reference](API-Reference) · [Troubleshooting](Troubleshooting) | Local authenticated-user context only; not a public service |
 
-## Fundamental distinctions
+## Architecture in brief
 
-1. **Compact index:** aggregated edges and labels, not raw Wikidata statements or their reference details.
-2. **Scope preview:** at most 10,000 displayed nodes; a truncated preview does not mean a completed inventory.
-3. **QID collection:** bounded by your explicit root, property filter and depth; geography and external convergence are **not** applied as filters by the mass collector.
-4. **Full extraction:** requires an existing matched dump, verified manifest, existing locator/sidecars and an available random-access reader; it does not scan or reindex the source automatically.
-5. **Identity ranking:** name and context heuristics are suggestions, **not probabilities or documentary identity proofs**.
-6. **Portfolio (CLI):** bounded search candidates, even unique name hits, are *not* independently confirmed Wikidata identities. `A-Kristal` is never auto-selected as a tentative seed.
-7. **Kristal:** a selected workspace is consulted read-only; Skope does not publish to its canon.
+```text
+Skope browser / CLI  (skope/, scope and portfolio research)
+  ├─ read-only finalized compact Wikidata index
+  ├─ optional verified full-source dump/locator on D:
+  ├─ Skope working jobs, extraction snapshots and review decisions
+  └─ explicit /api/encyk/pull → EncyK validated external intake on D:
 
-## Main documentation
+EncyK code/GUI (encyk/) — bundled since 1.0 RC1
+  ├─ independent scope-builder/source-evidence workflows
+  ├─ separate optional Windows Manager (junction preflight required)
+  └─ separate reviewed source-evidence-handoff/2.0.0 contract
 
-**Portfolio:** [Portfolio Enrichment](Portfolio-Enrichment) · [Portfolio CLI Reference](Portfolio-CLI-Reference) · [Guide FR](Enrichissement-Kristals-FR)
+Kristal / diK / Authoring Kit / Médiathèque — downstream authority
+  └─ NO automatic canonical writes or publication from Skope
+```
 
-**User guides:** [Installation](Installation) · [Getting Started](Getting-Started) · [User Interface](User-Interface) · [Workflows](Workflows)
+## Key documents
 
-**Reference:** [Architecture](Architecture) · [Configuration and Paths](Configuration-and-Paths) · [Data Formats](Data-Formats) · [API Reference](API-Reference) · [CLI Reference](CLI-Reference)
+- **Start and paths:** [Installation](Installation), [Configuration and Paths](Configuration-and-Paths), [Getting Started](Getting-Started).
+- **Research:** [Scope Catalog](Scope-Catalog), [Scope Explorer](Scope-Explorer), [Geography](Geography), [Portfolio Enrichment](Portfolio-Enrichment).
+- **Evidence:** [Safety and Provenance](Safety-and-Provenance), [Exports and Handoff](Exports-and-Handoff), [Data Formats](Data-Formats).
+- **Maintenance:** [Versioning and Migration](Versioning-and-Migration), [Testing and Validation](Testing-and-Validation), [Known Limitations](Known-Limitations).
 
-**Quality:** [Safety and Provenance](Safety-and-Provenance) · [Testing and Validation](Testing-and-Validation) · [Troubleshooting](Troubleshooting) · [Known Limitations](Known-Limitations) · [Versioning and Migration](Versioning-and-Migration)
-
-**Language:** [Accueil (français)](Accueil-FR) · [Démarrage rapide (français)](Demarrage-Rapide-FR)
-
-Documentation based on the **0.15.0-alpha.1 source snapshot** (`VERSION`, `skope/api.py`, tests, profiles and release notes). This wiki does not claim that the real Windows data volume has been exercised during its creation.
+**Reference snapshot:** Skope code snapshot dated 2026-10-27, including `VERSION`, `SKOPE_UNIFIED_BUILD.json`, `skope/api.py`, `skope/encyk_fusion.py`, `encyk/00_system/integrations/skope_bridge.py`, release documentation and tests. Historical `0.14.x`/`0.15.0-alpha.1` instructions remain historical, not current installation instructions.

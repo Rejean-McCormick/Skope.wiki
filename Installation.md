@@ -1,59 +1,64 @@
-# Installation and prerequisites
+# Installation and prerequisites — 1.0.0-rc.1
 
-## Supported deployment profile
+This is the integrated source candidate, not a certified Windows production replacement. `VERSION` and server release declare `1.0.0-rc.1`; packaging uses `1.0.0rc1`. The Skope research baseline is `0.15.0-alpha.1`; EncyK `0.14.0` is bundled under `encyk/`. The data volume, completed index, source dumps, manifests, locators, jobs and evidence are not part of the code archive.
 
-The supplied standalone launcher targets **Windows + Python 3.12**, with code in `C:\mycode\Skope` and pre-existing Wikidata datasets on `D:\EncyKlopedia`. The package metadata allows **Python 3.11+**, but the bundled `.cmd` launcher hardcodes the user's Python 3.12 executable. A Python version permitted by package metadata does **not** guarantee that optional compression readers are installed there.
+## 1. Prepare the local source and data
 
-This repository is **code-only**. It does **not** ship a Wikidata dump, the large SQLite index, a complete locator/sidecar, or Kristal workspaces. Installing the code cannot create those assets.
+- Stop both applications; back up old source, ignored settings and data/evidence. Preserve the existing data layout. Do not create a new index as an installation workaround.
+- Core package metadata allows Python 3.11+; the supplied Windows starters specifically use `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (3.12).
+- The default Windows index is `D:\EncyKlopedia\30_working\wikidata\wikidata.compact.sqlite`. Use a configured equivalent if required. Full-source retrieval additionally requires the existing matching dump, manifest and fast random-access locator; installing `indexed_bzip2` alone is insufficient.
 
-## Recommended Windows setup
-
-1. Close earlier Skope/EncyK processes using port `8767`.
-2. Extract the repository to `C:\mycode\Skope` so that `Start_Skope.cmd`, `skope/`, `scopes/` and `config/` are at the top level.
-3. Verify the finalized index exists at `D:\EncyKlopedia\30_working\wikidata\wikidata.compact.sqlite`.
-4. Check `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`; install required Python packages **in that interpreter**, not a different Python installation.
-5. Start `Start_Skope.cmd`, keep its terminal open and visit [http://127.0.0.1:8767](http://127.0.0.1:8767).
-6. In the interface, check the index metadata, choose a profile and use **Calculate scope** before considering an actual collection.
-
-```powershell
-# From the repository root; adapt the path to your Python installation
-& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pip install -e ".[fast,test]"
-& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests -q
+```text
+<Skope repository root>/
+  Start_Skope.cmd                 # local browser/API, port 21140
+  Start_EncyK_Manager.cmd         # optional separate GUI, junction preflight
+  Run_Portfolio_Prepare.cmd       # v11 portfolio candidate preparation
+  skope/                          # research UI/API/CLI
+  encyk/                          # bundled EncyK code
+  scopes/                         # scope recipes
+  config/                         # extraction profiles
+D:/EncyKlopedia/                  # external data/evidence
 ```
 
-`indexed-bzip2` is optional for browsing but is normally required to **random-access** the configured `.bz2` dump. Installing it alone does **not** generate the existing locator and compression index that full extraction requires.
+## 2. Install and start Skope
 
-## Optional: installing for native v11 portfolio enrichment
+From the unified source root (the snapshot path is `C:\mycode\Skope\Skope`):
 
-The 0.15.0-alpha.1 distribution contains `skope/portfolio.py` and `Run_Portfolio_Prepare.cmd`. This is an **additional CLI workflow**, independent of the browser server. Drag a v11 Kristal ZIP onto the launcher for initial name discovery or follow the commands in [Portfolio Enrichment](Portfolio-Enrichment). On Windows, the batch launcher uses the existing finalized `D:` compact index and creates `portfolio-work` in the Skope folder.
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pip install -e ".[fast,test]"
+.\Start_Skope.cmd
+```
 
-Full-source `acquire` still depends on the **matching verified dump and random-access locator/reader**; the wheel/ZIP does not include them. Portfolio enrichment does not publish new canonical Kristals.
+The supplied starter sets the database path and starts the loopback UI at `http://127.0.0.1:21140`. For a different index use the explicit `python -m skope serve` CLI, documented in [CLI Reference](CLI-Reference).
 
-## Cross-platform developer run
+## 3. Preflight before collecting anything
+
+Check `GET /api/config`, `/api/meta`, `/api/diagnostics/reader` and `/api/encyk/status`. These checks report presence/configuration and bounded diagnostics, not blanket source verification. Scope exploration, disk-backed QID collection, EncyK Intake and portfolio acquisition are separate workflows. Review the selected scope and verified source profile before starting jobs. If full-source access cannot be verified, do not fall back to a full dump scan or assume the compact index contains original claims.
+
+## 4. Optional EncyK Manager (separate GUI)
+
+From the same root, inspect the junction configuration before applying anything:
+
+```powershell
+pwsh -File .\encyk\configure_data_on_D.ps1
+# Only after reviewing existing data directories and backups:
+pwsh -File .\encyk\configure_data_on_D.ps1 -Apply
+.\Start_EncyK_Manager.cmd
+```
+
+The Manager launcher refuses to run without the expected junctions. Launching Skope does not create these junctions or migrate data. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
+## 5. Portfolio and development
+
+`Run_Portfolio_Prepare.cmd "C:\path\to\Kristals-v11.zip"` prepares a working candidate CSV using the pre-existing compact index. Nothing canonical is written. Use [Portfolio CLI Reference](Portfolio-CLI-Reference) for review, acquisition and proposal stages.
+
+Fixture tests can run without the Windows data volume:
 
 ```bash
 python -m pip install -e '.[test]'
-python -m skope serve --db /absolute/path/to/finalized/index.sqlite --host 127.0.0.1 --port 8767
+python -m pytest tests -q
 ```
 
-This starts a local server **only when a compatible finished SQLite index already exists**. The Windows Explorer/clipboard commands and baked-in `D:` extraction profile paths are not portable. Large collection and extraction expect a prescribed `30_working/wikidata` directory structure, even when the small read-only explorer works elsewhere.
+On Windows, run tests with the same interpreter as the launcher. Local fixture success does not qualify an actual data installation, full-source acquisition or browser integration. Windows folder/clipboard features and installed extraction profiles may be platform-specific.
 
-## Initial diagnostics
-
-```text
-GET http://127.0.0.1:8767/api/meta
-GET http://127.0.0.1:8767/api/config
-GET http://127.0.0.1:8767/api/diagnostics/reader
-GET http://127.0.0.1:8767/api/scope-profiles/catalog
-```
-
-A missing/unfinished index is a startup blocker. A failed dump-reader diagnostic blocks full extraction but **may** leave indexed browsing available. Do **not** rebuild a production index merely to make a profile appear.
-
-## Upgrade cautions
-
-- Use **one** launcher, `Start_Skope.cmd`. `Start_Skope_Catho.cmd` was retired in 0.14.1.
-- Retain the existing `scopes/` additions, ignored `config/kristals.local.json`, all jobs and evidence on `D:`.
-- Stop the old server and refresh the browser with `Ctrl+F5` after an overlay upgrade.
-- **No** data move, new dump scan or index rebuilding is required simply to upgrade Skope code.
-
-See [Configuration and Paths](Configuration-and-Paths), [Troubleshooting](Troubleshooting) and [Testing and Validation](Testing-and-Validation).
+**Source basis:** `docs/UNIFIED_1_0_OPERATIONS.md`, `Start_Skope.cmd`, `pyproject.toml`, `skope/cli.py`. See [Configuration and Paths](Configuration-and-Paths) and [C2 Source Access and Evidence](C2-Source-Access-and-Evidence).

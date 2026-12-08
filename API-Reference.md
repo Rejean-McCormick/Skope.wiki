@@ -1,84 +1,58 @@
-# Local HTTP API reference (0.15.0-alpha.1)
+# Local HTTP API — Skope 1.0.0-rc.1
 
-Base address: `http://127.0.0.1:8767`. The server uses Python `ThreadingHTTPServer`; it is **not** intended to be exposed publicly. All POST requests expect JSON (maximum request body **65,536 bytes**). Calls with a nonlocal Host, or a mismatched browser `Origin`, are rejected.
+The server binds only to loopback (`127.0.0.1` by default; CLI and supplied Windows launcher default to port `21140`) and uses `ThreadingHTTPServer`. **Not a public service**: no remote authentication boundary is provided. Browser POSTs require a matching Origin; POST JSON bodies have a 65,536-byte cap. The EncyK intake POST additionally requires **an explicit Origin and JSON Content-Type**, even for an API client.
 
-**Note:** There are **no portfolio-specific HTTP endpoints** in alpha.1. `skope portfolio` is a CLI workflow; existing browser routes remain dedicated to scopes, extraction and identity campaigns. See [Portfolio CLI Reference](Portfolio-CLI-Reference).
+## Newly integrated EncyK routes (RC1)
 
-**Examples below are for a trusted local user**, not for public internet services. The exact response shape can contain more fields than listed here.
-
-## Read / discovery routes (GET)
-
-| Endpoint | Required query fields | Purpose |
+| Method | Endpoint | Purpose and limitations |
 | --- | --- | --- |
-| `/api/meta` | — | Index metadata and source identity status |
-| `/api/config` | — | Startup recipe, release, active target, scope folder |
-| `/api/diagnostics/reader` | — | Real server Python, reader imports, locator diagnostics |
-| `/api/kristals` | — | Available workspace catalog and active target |
-| `/api/scope-profiles` | — | Available scope profiles |
-| `/api/scope-profiles/catalog` | — | Fully validated rescan, including errors |
-| `/api/search` | `q` | Bounded item/name search (server uses a 15-result limit) |
-| `/api/node` | `qid` | Indexed entity label, description, aliases |
-| `/api/branches` | `root`; optional `direction`, repeated `pid` | First-hop graph branch summary |
-| `/api/large/latest` | — | Latest QID job |
-| `/api/large/status` | `job` | Persistent QID job state |
-| `/api/large/result.zip` | `job` | ZIP for **completed** QID inventory |
-| `/api/extract/profiles` | — | Installed extraction profiles |
-| `/api/extract/latest` | — | Latest full-record extraction |
-| `/api/extract/status` | `job` | Extraction state and evidence path |
-| `/api/author-campaign/preview` | `profile` | Catho roster preview for active workspace |
-| `/api/author-campaign/latest` | — | Latest author campaign |
-| `/api/author-campaign/status` | `job` | Specialized campaign state |
-| `/api/reconciliation/people` | optional `job`, `q`, `filter`, `offset`, `limit` | Filter/paginate unresolved roster |
-| `/api/reconciliation/detail` | `job`, `person`; optional `qid` | Candidate evidence details |
-| `/api/reconciliation/export.zip` | optional `job` | Individual review decision/audit ZIP |
-| `/api/reconciliation/batch/status` | optional `job` | Batch analysis status |
-| `/api/reconciliation/batch/results` | optional `job`, `bucket`, `offset`, `limit` | Ranked result page |
-| `/api/reconciliation/batch/export.zip` | optional `job` | Triage, staged proposals, human-review CSV |
+| GET | `/api/encyk/status` | Reports presence of bundled EncyK source/bridge/contracts and basic data paths; no deep `D:` integrity check |
+| POST JSON | `/api/encyk/pull` | `{"job":"<32 lowercase hex>","confirmed":true}`; same-origin browser action importing an already completed QID job into noncanonical external intake |
 
-## Actions (POST JSON)
+`POST /api/encyk/pull` verifies origin, JSON type, confirmation, job ID and bridge import checks. It **does not** acquire new Wikidata records, approve identity crosswalks, write canonical Kristal files or send a Médiathèque handoff. See [Unified EncyK Intake](Unified-EncyK-Intake).
 
-| Endpoint | Main input fields | Effect |
-| --- | --- | --- |
-| `/api/preview` | Recipe fields at **JSON top level** | Bounded preview, no persistent collection |
-| `/api/export` | Recipe fields at **JSON top level** | Proposal/large-plan ZIP, non-canonical |
-| `/api/kristals/select` | `id` (or `null`) | Activate/clear local target |
-| `/api/kristals/add` | `path` | Add validated local workspace and activate |
-| `/api/scopes/open-folder` | `{}` | Open local scopes directory (Windows only) |
-| `/api/large/start` | `recipe`; optional `resume` | Start/resume disk-backed QID job |
-| `/api/large/pause` | `job` | Request pause |
-| `/api/large/open` | `job` | Open results folder (Windows only) |
-| `/api/large/copy` | `job` | Put results ZIP file on Windows clipboard |
-| `/api/extract/preflight` | `profile`, `source_job` | Validate source and data prerequisites without extracting |
-| `/api/extract/start` | `profile`, `source_job`, `confirmed: true`; optional `resume` | Explicit full JSON extraction |
-| `/api/extract/pause` | `job` | Request pause |
-| `/api/extract/open` | `job` | Open evidence folder (Windows only) |
-| `/api/author-campaign/start` | `profile`, `confirmed` | Start explicit Catho orchestration |
-| `/api/author-campaign/pause` | `job` | Request pause |
-| `/api/author-campaign/resume` | `job`, `confirmed` | Explicitly resume with active workspace checks |
-| `/api/reconciliation/decision` | `job`, `person_id`, `decision`, `qid`, `note`, `evidence_url`, `confirmed`, `expected_revision` | One reviewed decision |
-| `/api/reconciliation/batch/start` | `job`; optional `force` | Start/recompute offline ranking |
-| `/api/reconciliation/batch/stage` | `job`, `selections`, `roster_digest`, `confirmed` | Stage unverified proposals |
-| `/api/reconciliation/batch/validate-reviewed` | `job`, `csv` | **Dry run** documented CSV |
-| `/api/reconciliation/batch/confirm-reviewed` | `job`, `csv`, `csv_sha256`, `confirmed: true` | Atomic reviewer-attested confirmations |
+## Existing GET routes
 
-## Small example: inspect metadata
+| Endpoint | Main query parameter / use |
+| --- | --- |
+| `/api/meta` | Compact index metadata and source identity |
+| `/api/config` | Configuration and `server_release` (`1.0.0-rc.1`) |
+| `/api/diagnostics/reader` | Running Python and source reader/locator diagnosis |
+| `/api/kristals` | Workspace catalog and active Kristal |
+| `/api/scope-profiles`, `/api/scope-profiles/catalog` | Profiles / validated catalog and errors |
+| `/api/search?q=...`, `/api/node?qid=...`, `/api/branches?root=...` | Indexed search and graph discovery |
+| `/api/large/latest`, `/api/large/status?job=...`, `/api/large/result.zip?job=...` | QID collection state and completed ZIP |
+| `/api/extract/profiles`, `/api/extract/latest`, `/api/extract/status?job=...` | Full-record extraction configuration/state |
+| `/api/author-campaign/preview?profile=...`, `/api/author-campaign/latest`, `/api/author-campaign/status?job=...` | Catho campaign |
+| `/api/reconciliation/people`, `/api/reconciliation/detail`, `/api/reconciliation/export.zip` | Individual identity review |
+| `/api/reconciliation/batch/status`, `/api/reconciliation/batch/results`, `/api/reconciliation/batch/export.zip` | Batch identity analysis/review artifacts |
+
+## Existing POST JSON routes
+
+| Endpoint | Input / effect |
+| --- | --- |
+| `/api/preview` | Validated top-level scope recipe → bounded preview |
+| `/api/export` | Validated top-level recipe → noncanonical proposal ZIP |
+| `/api/kristals/select`, `/api/kristals/add` | Select/add local workspace |
+| `/api/scopes/open-folder` | Open local scope folder (Windows) |
+| `/api/large/start`, `/api/large/pause`, `/api/large/open`, `/api/large/copy` | Explicit QID job operations |
+| `/api/extract/preflight`, `/api/extract/start`, `/api/extract/pause`, `/api/extract/open` | Full-source preflight and explicit extraction |
+| `/api/author-campaign/start`, `/api/author-campaign/pause`, `/api/author-campaign/resume` | Catho campaign |
+| `/api/reconciliation/decision` | Guarded documented individual reviewer decision |
+| `/api/reconciliation/batch/start`, `/api/reconciliation/batch/stage` | Offline ranking and unverified proposal staging |
+| `/api/reconciliation/batch/validate-reviewed`, `/api/reconciliation/batch/confirm-reviewed` | Dry-run CSV validation and guarded confirmation |
+
+The `/api/*` routes above are backed by `skope/api.py`. No `/api/portfolio/*` route exists; v11 portfolio processing is **CLI only**.
+
+## Examples
+
+These examples assume the direct `serve` CLI default (21140). For a launcher session, use the URL printed by that launcher.
 
 ```bash
-curl http://127.0.0.1:8767/api/meta
+curl http://127.0.0.1:21140/api/config
+curl http://127.0.0.1:21140/api/encyk/status
+curl -X POST http://127.0.0.1:21140/api/preview \
+  -H 'Content-Type: application/json' --data-binary @fixtures/demo.recipe.json
 ```
 
-## Small example: preview (no new job)
-
-```bash
-curl -X POST http://127.0.0.1:8767/api/preview \
-  -H 'Content-Type: application/json' \
-  --data-binary @fixtures/demo.recipe.json
-```
-
-The sample works only if the root of `fixtures/demo.recipe.json` is represented in your connected finalized index. A supplied JSON profile is not an executable instruction; the backend validates traversal options and rejects unsupported combinations.
-
-## Error and security semantics
-
-Unsupported routes return 404; wrong local Host or disallowed browser Origin return 403. Several validation errors return 400 with `{"error":"..."}`; unexpected internal errors return a 500 with the exception *type*, not full traceback. Download routes return a ZIP content type. A successful HTTP response to a **start** action generally means queued/running, **not** completed.
-
-Do not build remote-facing automation on this unauthenticated loopback API. See [Safety and Provenance](Safety-and-Provenance) and [CLI Reference](CLI-Reference).
+`/api/preview` only works if the sample root exists in the connected finalized index. Avoid issuing `POST /api/encyk/pull` from generic scripts: use the local UI so the same-origin confirmation requirements are satisfied. HTTP start replies do **not** guarantee job completion.

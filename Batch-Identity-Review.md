@@ -1,3 +1,5 @@
+> **Skope 1.0 RC1:** this 0.14.4 workflow is preserved as individual/batch research review. The new EncyK Intake panel handles a separate **completed QID inventory** import and does not approve reviewed identities or canonical Kristals.
+
 # Batch identity triage and reviewed CSV confirmation (0.14.4)
 
 **Goal:** inspect many unresolved Catho identities quickly while keeping the line between **suggestion**, **unverified proposal**, and **reviewer-attested confirmation** explicit.

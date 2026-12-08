@@ -1,3 +1,5 @@
+> **RC1:** selecting a Kristal in the browser remains read-only; the bundled EncyK Intake panel imports *completed QID inventories*, not Kristal canonical changes. The v11 portfolio research workflow remains CLI-only.
+
 # Kristal workspaces (read-only targets)
 
 A **Kristal** is a separately managed workspace. Skope discovers and selects it as *context*; it does not change the workspace canon or activate downstream publishing.
@@ -22,7 +24,7 @@ It does **not** launch a scope pass, an author campaign, a dump scan, a new fast
 
 ## Portfolio work is different from activating one workspace
 
-Skope 0.15.0-alpha.1 can read **v11 archives or directory portfolios** using `python -m skope portfolio inventory/prepare`. This creates an isolated working SQLite state containing scoped `(namespace_id, KQ/KP)` identities and curated labels. It does not require clicking **Activate selected** 104 times, and it does not change any source Kristal. The portfolio function is **CLI only**. See [Portfolio Enrichment](Portfolio-Enrichment).
+Skope 1.0.0-rc.1 (retaining the 0.15 portfolio feature) can read **v11 archives or directory portfolios** using `python -m skope portfolio inventory/prepare`. This creates an isolated working SQLite state containing scoped `(namespace_id, KQ/KP)` identities and curated labels. It does not require clicking **Activate selected** 104 times, and it does not change any source Kristal. The portfolio function is **CLI only**. See [Portfolio Enrichment](Portfolio-Enrichment).
 
 ## Related API
 

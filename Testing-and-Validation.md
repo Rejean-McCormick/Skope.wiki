@@ -1,51 +1,53 @@
-# Testing and validation
+# Testing and validation — Skope 1.0.0-rc.1
 
-## Reproducing the Python suite
+## Independent snapshot check — V11
+
+On 2026-12-08 the targeted `test_unesco_mt1_10_handoff.py`, `test_unesco_local_source_dossier.py` and `test_mediatheque_receipt_correlation.py` suite passed 16 tests in an isolated Linux copy. This covers those test fixtures only; actual local dump, real remote source/receiver, canonical admission and external services are not qualified.
+
+## Unified RC qualification
+
+> Source: `docs/UNIFIED_1_0_OPERATIONS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Diagnostics and qualification
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests -q
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests/test_encyk_unified.py tests/test_portfolio_015.py -q
+```
+
+Fixture tests do not exercise a real `D:` source. The build's own validation notes explicitly leave Windows production data, native Manager and complete orchestration qualification open. For intentional migration between working states, preserve existing job folders, source IDs and hashes; never overwrite originals.
+
+## Current status
+
+**RC1 is a code-integration candidate**, not a certified production migration. `VALIDATION_FUSION_1_0.md` reports earlier regression tests on fixtures, targeted EncyK bridge tests, and one Node workspace test. It explicitly leaves real Windows `D:` datasets, Tkinter Manager and certain optional JS tests **unqualified**. Do not reinterpret previous test counts as a fresh all-platform validation.
+
+## Repeatable checks
+
+From the unified repository root:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests -q
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests/test_encyk_unified.py tests/test_portfolio_015.py -q
+```
+
+On other platforms (for fixture-based tests only):
 
 ```bash
-python -m pip install -e '.[test]'
 python -m pytest tests -q
+python -m pytest tests/test_encyk_unified.py tests/test_portfolio_015.py -q
 ```
 
-For the source archive of **Skope 0.15.0-alpha.1**, the release validation reports **129 passed** in the analysis environment. This covers fixture-based index querying, scope/campaign validation, server behavior, author workflows, reconciliation transactions and extraction simulation. This includes **11 native portfolio tests**, plus the 118 inherited tests. The test result must **not** be misrepresented as exercising the real data volume or a complete long-running production extraction.
+The unified EncyK bridge test module covers bundled code/contract discovery, explicit confirmation and job-ID validation, local `GET /api/encyk/status` and rejection of unconfirmed or missing-Origin pulls. The portfolio tests check candidate workflows without requiring the full `D:` corpus. Additional tests under `encyk/` cover source acquisition, bridge validation and its own tools; passing Skope tests does not substitute for all EncyK tests.
 
-## JavaScript validation
+**This documentation update:** all **132 Skope Python tests passed** in a Linux fixture environment, including **14 targeted unified-integration and portfolio tests**. This does not prove live Windows, full-corpus or browser UI qualification.
 
-```bash
-node --check skope/static/app.js
-# Repeat node --check for each skope/static/*.js
-node tests/test_workspace_ui_0142.cjs
-```
+## Runtime checks on the operator's Windows machine
 
-All **11** `skope/static/*.js` files passed `node --check` in the analysis environment; `tests/test_workspace_ui_0142.cjs` also passed.
+1. `GET /api/config` returns `server_release: "1.0.0-rc.1"`.
+2. `GET /api/encyk/status` reports expected code and contract files, with `data_root_migrated: false` and `canonical_writes_enabled: false`.
+3. `GET /api/meta` confirms the already-finalized compatible compact index.
+4. `GET /api/diagnostics/reader` reveals the actual process's Python and availability of verified full-source readers/locators.
+5. Inspect `Start_EncyK_Manager.cmd` junction preflight before running the separate Manager.
+6. Test a **new fixture/controlled QID job** and, only if authorized, a guarded noncanonical pull; never use a production QID inventory as an accidental test transaction.
 
-**Separate graph simulation:** `tests/test_density_dom.cjs` requires `jsdom` and `@napi-rs/canvas`. In the analysis environment this test **could not start because `jsdom` was not installed**. Do not count it as passed. It is a DOM/Canvas simulation, not a complete Windows GUI validation.
-
-## New portfolio validation (0.15.0-alpha.1)
-
-The release notes document a **read-only inventory** of the supplied 104-Kristal batch: 104 projects, 6,945 curated French terms (6,566 KQ; 379 KP) from 23 projects. Tests simulate indexed search and Skope fast-locator acquisition; they check resuming from intact SHA-256 chunks, rejection of corruption, scoped mapping decisions and preservation of full Wikidata statements. They **do not** constitute a completed real-world acquisition from the operator's `D:` dump.
-
-The existing `tests/test_workspace_ui_0142.cjs` is reported passing. `tests/test_density_dom.cjs` was **not successfully executed**, due to optional dependencies. See [Portfolio Enrichment](Portfolio-Enrichment).
-
-## What is still unverified
-
-- Access to the original multi-gigabyte index and dump on `D:`.
-- Real locator/sidecar compatibility, backend throughput and free-space behavior.
-- Full end-to-end Windows browser UX for large campaigns and data extraction.
-- Live source-specific results for the Catho unresolved roster or Botany selection.
-- Any online documentary source verification (not implemented by Skope).
-
-## Release-specific notes
-
-The archive's `VALIDATION_0_15_0_ALPHA1.md` documents 129 Python tests, the first-pass read-only inventory, and mock-based acquisition. Historical `VALIDATION_0_14_4.md` remains as a historical report. Neither constitutes an actual source retrieval from the operator's production Wikidata dump.
-
-## Useful checks before release
-
-1. `python -m pytest tests -q` and JavaScript syntax checks.
-2. `GET /api/config` should report `server_release: "0.15.0-alpha.1"`.
-3. `GET /api/scope-profiles/catalog` should show five bundled valid profiles without errors.
-4. `GET /api/meta` should confirm a finalized, compatible index.
-5. `GET /api/diagnostics/reader` should show the actual server interpreter and source/locator situation.
-6. On a **copy/test environment**, exercise controlled pause/resume and reviewed-CSV refusal paths before a production run.
-
-See [Troubleshooting](Troubleshooting) and [Versioning and Migration](Versioning-and-Migration).
+No automated test run in this documentation task accessed or modified an actual `D:` volume, committed Git changes, or published a wiki remotely.

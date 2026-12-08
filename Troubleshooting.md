@@ -1,12 +1,36 @@
+> **Skope 1.0.0-rc.1:** check `GET /api/config` for `server_release: 1.0.0-rc.1`. For missing EncyK features check `GET /api/encyk/status` and confirm `encyk/` exists in the code checkout. A refused `/api/encyk/pull` can mean an incomplete job, missing explicit confirmation, invalid 32-hex job ID, missing same-origin `Origin`, or an unreadable `D:` intake destination. The advanced EncyK Manager requires manually configured Windows data junctions and remains independent. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # Troubleshooting and diagnostics
+
+## Unified launcher and diagnostic checks
+
+> Source: `docs/UNIFIED_1_0_OPERATIONS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Windows launchers and preflight
+
+1. Back up old Skope/EncyK code, local ignored settings and all `D:` data/evidence. Stop running apps first.
+2. Verify Python 3.12 exists at `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` and a finalized index exists at `D:\EncyKlopedia\30_working\wikidata\wikidata.compact.sqlite`. Do **not** build a new index as an installation workaround.
+3. Run `Start_Skope.cmd` from the unified root and open `http://127.0.0.1:21140`. The starter explicitly sets its `--db` path.
+4. Check `GET /api/config`, `GET /api/meta`, `GET /api/diagnostics/reader`, and `GET /api/encyk/status`. Status fields indicate presence/metadata, not blanket source verification.
+5. In the Skope browser, scopes and portfolio are different operations. Start batch QID collection and full-source extraction only with an explicit operator action after inspecting selection/verification.
+6. For advanced EncyK Manager use **separate** `Start_EncyK_Manager.cmd`. Before using it, inspect `pwsh -File .\encyk\configure_data_on_D.ps1`; apply junctions only with reviewed data paths and backups. The launcher will refuse to run without verified junctions.
+
+### Diagnostics and qualification
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests -q
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m pytest tests/test_encyk_unified.py tests/test_portfolio_015.py -q
+```
+
+Fixture tests do not exercise a real `D:` source. The build's own validation notes explicitly leave Windows production data, native Manager and complete orchestration qualification open. For intentional migration between working states, preserve existing job folders, source IDs and hashes; never overwrite originals.
 
 ## Server will not start
 
 **Symptom:** missing SQLite or incompatible schema. **Check:** `--db` points to a pre-existing finalized `30_working/wikidata/*.sqlite` with `entity`, `name`, `entity_edge`, `meta` and `complete=1`. **Do not** make Skope fabricate or silently rebuild a replacement index.
 
-**Symptom:** browsing over IPv6 `http://[::1]:8767` returns a loopback Host error. **Check:** the current Host parser mishandles bracketed IPv6 authorities; use `http://127.0.0.1:8767` until fixed.
+**Symptom:** browsing over IPv6 `http://[::1]:21140` returns a loopback Host error. **Check:** the current Host parser mishandles bracketed IPv6 authorities; use `http://127.0.0.1:21140` until fixed.
 
-**Symptom:** port `8767` already in use. **Check:** stop the previous local Skope/EncyK server; start one standalone instance. Refresh the browser after updating code.
+**Symptom:** port `21140` already in use. **Check:** stop the previous local Skope/EncyK server; start one Skope browser instance. Refresh the browser after updating code.
 
 **Symptom:** Windows launcher says Python 3.12 missing. **Check:** exact interpreter path in `Start_Skope.cmd`; either install that interpreter or consciously edit the launcher.
 

@@ -1,3 +1,5 @@
+> **Skope 1.0.0-rc.1:** this research workflow is retained from the Skope 0.15 baseline. The separate browser EncyK Intake panel imports only explicitly confirmed, completed QID inventories; it does not alter this scope policy or produce canonical source evidence.
+
 # Scope catalog and drop-in profiles
 
 Place JSON files directly in the repository's `scopes/` directory. The UI refreshes this library on demand (and periodically while visible). **Refreshing is read-only; it never runs a job.** JSON is validated as data, never imported as Python code.

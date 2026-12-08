@@ -1,3 +1,19 @@
+> **RC1 distinction:** full Wikidata source extraction in Skope remains separate from the new `POST /api/encyk/pull` action. That EncyK action imports a **completed QID inventory** only, not complete Wikidata JSON records, even though EncyK code is now bundled under `encyk/`.
+
+## Exact-source reader boundary
+
+`WikidataReader` accepts explicit supported source files. A JSONL cache is an explicitly selected bounded cache with duplicate-QID rejection. For actual dump access the source must be within the configured `10_sources` volume, the compact index and locator must be usable, and random access must be ready; missing compression index is an error, never a full sequential fallback. It checks generation consistency when the index declares a dump SHA-1, verifies located entity IDs and source/index stamps, and reports unlocated QIDs separately.
+
+`WikipediaReader` opens the local route and direct indexes read-only, resolves non-redirect main-namespace pages, and checks the exact revision against the direct XML record (page ID, namespace, revision, title and body). It returns the body and raw XML digests, offsets and revision URL with status `DOCUMENTARY_SOURCE_NOT_CLAIM`. No network access or inferred assertion occurs in that reader. A candidate identity or compact graph edge does not substitute for this record. See [C2 Source Access and Evidence](C2-Source-Access-and-Evidence).
+
+### Snapshot code landmarks (static review)
+
+- `skope/source_access.py` — `stamp`, `ro`, `WikidataGraph`, `WikidataReader`
+- `skope/extraction.py` — `profiles`, `load_profile`, `runtime_reader_diagnosis`, `preflight`
+- `tests/test_full_extraction.py` — `FullExtractionTests`
+
+Owner documentation: `README_FUSION_1_0_FR.md`, `encyk/00_system/docs/architecture.md`. Test files are present in the snapshot; their execution was not repeated for this wiki review.
+
 # Full Wikidata record extraction
 
 Unlike the compact-index preview or a QID inventory, this optional workflow retrieves the **original full entity JSON** from a pre-existing Wikidata dump by **verified random access**. It is deliberately blocked rather than falling back to a large dump scan.

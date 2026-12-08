@@ -1,3 +1,5 @@
+> **Skope 1.0.0-rc.1:** this research workflow is retained from the Skope 0.15 baseline. The separate browser EncyK Intake panel imports only explicitly confirmed, completed QID inventories; it does not alter this scope policy or produce canonical source evidence.
+
 # Scope recipe reference
 
 A recipe describes **how to traverse the compact Wikidata graph**. It does not contain the entities themselves and cannot execute Python or change canonical data.

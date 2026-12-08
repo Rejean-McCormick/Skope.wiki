@@ -1,43 +1,30 @@
-# Known limitations and non-goals
+# Known limitations and non-goals — Skope 1.0 RC1
 
-This page lists deliberately constrained behavior **and** gaps verified through the 0.15.0-alpha.1 source/validation notes.
+**Status:** code-integrated release candidate, not qualified as a complete Windows / live `D:` data replacement. The preserved Skope `0.15.0-alpha.1` portfolio and EncyK `0.14.0` code are included, but separate operations and approval boundaries remain.
 
-## By design
+## Deliberate limits
 
-1. **No data acquisition bootstrap.** Skope does not download a Wikidata dump, construct a compact index or generate missing random-access sidecars.
-2. **No automatic canon writes.** Kristal workspaces and historical EncyK source products are not modified by Skope campaigns.
-3. **No automatic scope execution.** JSON catalog refresh and Kristal selection remain separate from start actions.
-4. **Limited preview.** Graph preview has a 10,000-node memory/HTTP budget.
-5. **No batch geography exclusion or convergence.** These are preview/review concepts; QID collection uses explicit graph traversal only.
-6. **No source claim verification by indexing.** The compact graph aggregates relationships, omitting original statement IDs and qualifiers.
-7. **No externally authenticated identities.** Candidate ranking is heuristic and documentary URLs are not fetched/checked online.
-8. **No automatic campaign replay after identity review.** Resolved people do not silently cause new work collection or JSON extraction.
+- **Local only.** Skope's HTTP server is loopback-restricted and does not implement Internet-facing authentication. Do not expose the server through a proxy.
+- **No automatic source acquisition.** Skope does not download an entire Wikidata dump, build a missing global compact index or generate absent source locators. Existing matching source products and manifests are prerequisites.
+- **No automatic canonical publication.** Skope never autonomously writes Kristal KAs, diK approved crosswalks or an Authoring Kit publication. An EncyK QID intake receipt is noncanonical and does not constitute complete original source JSON.
+- **No complete preview.** Browser previews are limited to at most 10,000 nodes; mass QID collection has separate constraints and never proves geographic occurrence.
+- **No automatic identity approval.** Unique lexical matches in bounded index hits and heuristic scores are not proof. Unverified `suggest-draft` excludes `A-Kristal` but does not resolve all ambiguity.
+- **No browser v11 portfolio dashboard.** The portfolio pipeline remains native CLI. The browser **does** now have an **EncyK Intake** panel, which imports a completed QID inventory after confirmation (a separate workflow).
+- **No integrated production EncyK Manager UI.** `Start_EncyK_Manager.cmd` launches the existing separate GUI only after verified Windows `D:` data junctions exist; Skope browser startup does not configure them.
 
-## New portfolio-specific limitations (0.15.0-alpha.1)
+## Source and deployment dependencies
 
-- **CLI only**; the existing browser UI has no portfolio dashboard or live bulk-progress controls.
-- **Not a semantic enrichment autopublisher:** no integrated diK approved-crosswalk transaction, canonical KA creation or Authoring Kit publication.
-- **Bounded matching:** exact-term uniqueness among search hits does not prove conceptual identity. Draft seeds are non-approved and excluded for `A-Kristal`; claims emitted from such seeds stay explicitly unverified.
-- **Sparsely labeled projects:** 81 of the 104 supplied example projects lack curated domain search seeds and need separate scope/root discovery.
-- **Production source not tested here:** no real large-scale `D:` index/full-dump portfolio run or throughput benchmark was executed for 0.15.0-alpha.1.
-- **Existing verified source required:** source profile, original dump and fast locator must already work; Skope does not download/scan/reindex a missing Wikidata dump.
+- The release is **code/fixture tested** only. The actual Windows interpreter, D: junctions, real Wikidata dump and fast locator, volume performance, legacy job compatibility and production dataset have not been fully qualified in the supplied source snapshot.
+- Paths embedded in launchers/extraction profiles are installation-specific. The Windows launchers use a Python 3.12 executable at `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`; metadata allows Python 3.11+, but that alone is not a Windows launcher compatibility guarantee.
+- The compact index is discovery data, not authoritative raw statement evidence; external QID imports require their own explicit evidence validation downstream.
+- The existing `contracts/scope.recipe.schema.json` is historically named and may not encode every runtime policy constraint; runtime validation governs the current implementation.
+- `tests/test_density_dom.cjs` has optional third-party Node dependencies (for example `jsdom`); it is not guaranteed executable in a fresh archive without installing those tools.
+- `skope/api.py` has an IPv6 Host parsing limitation for bracketed `::1`; use `127.0.0.1:21140` for predictable access.
+- The local fast-access reader has trusted-source sidecar compatibility behavior; **do not** load untrusted pickle-based sidecar files.
+- Extraction's documented dump/sidecar verification should not be misrepresented as a complete independent live trust-chain audit against every possible index fingerprint.
 
-## Environment-dependent limitations
+## Version and historical material
 
-- The supplied extraction profiles use installation-specific `C:`/`D:` paths and a historical dump filename. They are not portable defaults for arbitrary environments.
-- Real local disk, memory, reader, backup and Windows UI behavior must be tested **on the operator's machine**.
-- The software is a local single-instance research tool, not a supported multi-user/web-hosted service. Loopback restriction does not replace access control.
+`VERSION` and `skope/api.py::SERVER_RELEASE` say **`1.0.0-rc.1`**; `pyproject.toml` says **`1.0.0rc1`**. Older validation and release notes (`0.14.x`, `0.15.0-alpha.1`) remain useful as historical references, but are not the current installation contract. Source release notes `VALIDATION_FUSION_1_0.md` explicitly leave real Windows and D: qualification open.
 
-## Legacy documentation / implementation notes
-
-- `VERSION` and API server release identify **0.15.0-alpha.1**, and `pyproject.toml` declares **`0.15.0a1`**.
-- Historical `README.md` / `README_FR.md` headings still describe 0.14.x milestones, followed by appended 0.15 release content. Do not interpret those older headings as the current code version.
-- `contracts/scope.recipe.schema.json` is labeled with older proposal metadata; runtime code adds constraints not captured there. Clarify/version the public schema before presenting it as canonical.
-- `tests/test_density_dom.cjs` depends on packages not declared in a `package.json` in the archive, so it cannot run from a clean checkout without additional setup.
-- The HTTP Host parser in `skope/api.py` rejects a typical bracketed IPv6 host such as `[::1]:8767` despite permitting `::1` at server startup. Use `127.0.0.1` until that parser is corrected.
-- Existing compression sidecars in pickle format are loaded using `pickle.load`; those local files must be considered trusted pipeline inputs.
-- Extraction checks dump-manifest/sidecar identity but does not explicitly cross-check the dump SHA-1 against the compact index `meta.dump_sha1`; comparing both snapshots would strengthen provenance.
-
-These remaining discrepancies are **documentation/operational limitations**, not evidence that the backend's declared `SERVER_RELEASE` is different.
-
-See [Testing and Validation](Testing-and-Validation), [Versioning and Migration](Versioning-and-Migration) and [Safety and Provenance](Safety-and-Provenance).
+See [Versioning and Migration](Versioning-and-Migration), [Unified EncyK Intake](Unified-EncyK-Intake), [Testing and Validation](Testing-and-Validation), and [Safety and Provenance](Safety-and-Provenance).

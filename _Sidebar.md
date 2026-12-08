@@ -1,22 +1,18 @@
-**Skope 0.15.0-alpha.1**
+**Skope 1.0.0-rc.1**
 
 - [Home](Home)
-- [Accueil (FR)](Accueil-FR)
-- [Démarrage rapide (FR)](Demarrage-Rapide-FR)
-
-**Start and operate**
-
 - [Getting Started](Getting-Started)
 - [Installation](Installation)
+- [Unified EncyK Intake](Unified-EncyK-Intake)
+- [Versioning and Migration](Versioning-and-Migration)
+
+**Research and portfolios**
+
 - [User Interface](User-Interface)
 - [Workflows](Workflows)
 - [Kristal Workspaces](Kristal-Workspaces)
 - [Portfolio Enrichment](Portfolio-Enrichment)
 - [Portfolio CLI Reference](Portfolio-CLI-Reference)
-- [Enrichissement Kristals (FR)](Enrichissement-Kristals-FR)
-
-**Scopes and datasets**
-
 - [Scope Recipes](Scope-Recipes)
 - [Scope Catalog](Scope-Catalog)
 - [Scope Explorer](Scope-Explorer)
@@ -24,7 +20,7 @@
 - [QID Collection](QID-Collection)
 - [Full-Record Extraction](Full-Record-Extraction)
 
-**People and evidence**
+**Identity and provenance**
 
 - [Catho Authors Campaign](Catho-Authors-Campaign)
 - [Identity Reconciliation](Identity-Reconciliation)
@@ -32,7 +28,7 @@
 - [Exports and Handoff](Exports-and-Handoff)
 - [Safety and Provenance](Safety-and-Provenance)
 
-**For developers**
+**Reference and support**
 
 - [Architecture](Architecture)
 - [Configuration and Paths](Configuration-and-Paths)
@@ -41,7 +37,15 @@
 - [CLI Reference](CLI-Reference)
 - [Development and Contributing](Development-and-Contributing)
 - [Testing and Validation](Testing-and-Validation)
-- [Versioning and Migration](Versioning-and-Migration)
 - [Known Limitations](Known-Limitations)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
+
+**December 2026 updates**
+
+- [C2 Source Access and Evidence](C2-Source-Access-and-Evidence)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
+
+- [Contract shapes in the snapshot](Snapshot-Contract-Reference)
+
+- [Page index](Page-Index)

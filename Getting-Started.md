@@ -1,34 +1,28 @@
-# Getting started: first safe research session
+# Getting started — Skope 1.0 RC1
 
-This sequence uses the local browser and an **existing** read-only compact index.
+> **December 7, 2026 update:** Skope 1.0.0-rc.1 retains the unified code candidate; the C2 source-first adapter distinguishes indexed discovery from actual full source evidence. See [C2 Source Access and Evidence](C2-Source-Access-and-Evidence). Dated evidence below retains its original scope.
 
-1. **Start the server:** run `Start_Skope.cmd` or `python -m skope serve --db ...`; open `http://127.0.0.1:8767`.
-2. **Inspect the source:** use `/api/meta` to confirm a finalized compatible SQLite index; `/api/diagnostics/reader` reports the running interpreter and reader (for later extraction).
-3. **Optional target selection:** in **Active Kristal**, click **Refresh Kristals**, select one, then **Activate selected**. A generic scope does not require a Kristal.
-4. **Choose a scope:** in **Scope catalog**, select an existing profile and, for multi-pass campaigns, the desired pass. Built-in examples cover Botany, Catho and Economics.
-5. **Apply and inspect:** click **Apply scope settings**, review root, incoming/outgoing direction, allowed PIDs, depth, entity budget and geography; click **Calculate scope**.
-6. **Read the preview:** open **Scope Explorer**. Graph, Entities, Convergence and Manifest show an index-derived working selection; the graph layout is not a geographic map.
-7. **Stop here by default.** If the preview is appropriate and the operator deliberately wants a persistent inventory, use **Start batch QID collection**. That is a separate action with separate constraints and disk use.
-8. **Optional verified extraction:** after the QID job completes, use **Check sources**/**preflight**, inspect every blocker, and explicitly start **Full Wikidata Records** only if the verified source and random-access prerequisites pass.
+This walkthrough uses Skope's **local-only** browser and an already-finalized compact index. Code integration with EncyK does **not** download or migrate source data.
 
-## Optional: bulk enrichment of v11 Kristals (CLI)
+1. **Verify prerequisites.** Check Python 3.12 and the existing compact index at `D:\EncyKlopedia\30_working\wikidata\wikidata.compact.sqlite`. See [Installation](Installation).
+2. **Launch locally.** Run `Start_Skope.cmd`, then open `http://127.0.0.1:21140`.
+3. **Confirm versions and boundaries.** `GET /api/config` should report `server_release: 1.0.0-rc.1`. In **EncyK Intake**, check code/contract availability; `GET /api/encyk/status` does not verify the whole `D:` corpus.
+4. **Explore a scope without writing evidence.** Select a scope profile, apply it, and click **Calculate scope**. Inspect Graph, Entities, Convergence and Manifest. Preview is limited and index-derived.
+5. **Optionally select a Kristal workspace.** This selects read-only context; it does not automatically collect or publish a canon.
+6. **Collect QIDs only when intended.** Run the separate disk-backed QID collection. Wait for a *completed* job before using its inventory downstream.
+7. **Optional verified full-source extraction.** Use the extraction preflight and only start if the original dump, verified manifest and prebuilt fast locator are present and match.
+8. **Optional EncyK import.** In **EncyK Intake**, enter a completed Skope QID job ID and explicitly confirm **noncanonical external intake**. This is **not** the same as full-record extraction or a handoff to Médiathèque. See [Unified EncyK Intake](Unified-EncyK-Intake).
 
-For an entire portfolio, use the *separate* native `skope portfolio` CLI rather than activating 104 Kristal workspaces one by one in the browser. `Run_Portfolio_Prepare.cmd` accepts a v11 ZIP by drag and drop and prepares a review CSV using the already-finalized index. Full-source `acquire` is a separate step requiring a verified dump and fast locator. No canon publication is performed. See [Portfolio Enrichment](Portfolio-Enrichment) and [Portfolio CLI Reference](Portfolio-CLI-Reference).
+## Native v11 portfolio research
 
-## Safe demonstration without a production volume
+Use `python -m skope portfolio ...` or `Run_Portfolio_Prepare.cmd` to prepare a batch of v11 Kristal projects. Research seeds, reviewer attestations, full-source acquisition and proposals are separate steps. **No dedicated browser dashboard** or automatic diK/Authoring Kit publication is included. See [Portfolio Enrichment](Portfolio-Enrichment).
 
-`fixtures/demo.recipe.json` and `fixtures/demo.wikidata.jsonl` describe a small example, while Python tests construct fixture indexes. The ZIP **does not** provide a ready-to-run production-compatible SQLite database for the UI. Running tests is a safe way to inspect behavior when `D:` is unavailable.
+## Without a production `D:` volume
+
+The repository contains fixtures and regression tests, but not a ready-to-run full compact SQLite index for the main UI:
 
 ```bash
 python -m pytest tests -q
 ```
 
-## Five things to remember
-
-- **Selecting** a Kristal or importing a JSON profile never starts a campaign.
-- **Calculating** a preview does not collect every matching entity.
-- **Completed QID collection** is not equivalent to completed full-source extraction.
-- **Reviewing** a candidate is distinct from **confirming** a documented identity.
-- A source JSON snapshot is **source material**, not automatically verified scientific or historical truth.
-
-See [Workflows](Workflows), [User Interface](User-Interface), [Scope Catalog](Scope-Catalog).
+**Remember:** an index graph is not an original statement; a QID inventory is not full JSON evidence; a reviewer-attested mapping is not a canonical identity crosswalk; the EncyK pull remains noncanonical.

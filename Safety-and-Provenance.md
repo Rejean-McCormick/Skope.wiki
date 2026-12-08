@@ -1,6 +1,23 @@
+> **Unified candidate 1.0.0-rc.1:** Skope now includes EncyK `0.14.0` source code under `encyk/` and exposes **an explicitly confirmed, same-origin QID intake**. This action writes an immutable **noncanonical external intake** via the bundled EncyK bridge; it does not perform full-source extraction, freeze scopes or authorize Médiathèque/Kristal publication. The advanced EncyK Manager remains separately launched and requires validated data junctions. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # Safety model, provenance and trust boundaries
 
 Skope's design reduces several classes of accidental mutation and evidence confusion. It is **not** a third-party security audit, and the code is primarily intended to be run by a trusted local operator.
+
+## Noncanonical intake and source evidence
+
+> Source: `docs/UNIFIED_1_0_OPERATIONS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Browser EncyK Intake (noncanonical)
+
+- Supported new routes: `GET /api/encyk/status` and `POST /api/encyk/pull` (same-origin JSON, `confirmed: true`, completed 32-lowercase-hex job ID).
+- The bridge reads the completed Skope ZIP, validates its QID list, ordering, count and checksums, and writes **immutable external intake** under `D:\EncyKlopedia\20_evidence\external-intake\skope\<job-id>\` (based on `ENCYK_DATA_ROOT` when configured).
+- An exact repeat can report `already_imported`; conflicting bytes are refused. This is **not** original source JSON, a frozen scope, a canonical Kristal fact, nor an automatic Médiathèque handoff.
+- The separate `encyk.source-evidence-handoff/2.0.0` contract remains an independently reviewed action.
+
+### Portfolio research and evidence
+
+Run `python -m skope portfolio --help` or drag a v11 ZIP onto `Run_Portfolio_Prepare.cmd` for the initial review CSV. Portfolio inventory, candidate search, draft/reviewer stages, verified `acquire` and `propose` are independent steps. The compact index cannot supply original claim IDs, qualifiers or references: full claims require a pre-verified dump and ready random-access locator. No diK/Authoring Kit publication is automated. A portfolio proposal should never be treated as the output of EncyK Intake.
 
 ## Input integrity
 

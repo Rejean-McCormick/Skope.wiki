@@ -1,4 +1,6 @@
-# Portfolio CLI reference (0.15.0-alpha.1)
+> **Unified candidate:** these commands are retained in Skope `1.0.0-rc.1` and require the same verified `D:` source prerequisites. The browser EncyK Intake feature is a separate explicitly confirmed QID importer; portfolio proposals remain noncanonical. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
+# Portfolio CLI reference (1.0.0-rc.1; workflow introduced in 0.15)
 
 This is the **native Skope** workflow, invoked as `python -m skope portfolio …` or `skope portfolio …`. It is **not** a separate bridge executable and has no browser routes in this release.
 

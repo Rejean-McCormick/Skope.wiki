@@ -1,3 +1,5 @@
+> **RC1 addition:** completed QID inventories can now be explicitly imported into the bundled EncyK engine's **noncanonical external intake** through the local browser's EncyK Intake panel. The result remains a *selection inventory*, not a verified original source statement or frozen EncyK scope. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # Large QID collection: resumable on-disk traversal
 
 **Purpose:** write a complete *within-policy* inventory of Wikidata identifiers to a job directory without loading a massive selection into the browser. It is **not** original source JSON extraction.

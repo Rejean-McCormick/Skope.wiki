@@ -1,3 +1,5 @@
+> **Skope 1.0 RC1:** the Catho workflow is retained; the bundled EncyK bridge is an optional, explicitly requested *noncanonical QID intake* after job completion, not part of automatic roster matching. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # Catho recognized persons → authored works campaign
 
 The `catho-recognised-authors` profile is **not** a generic traversal pass. It is a specialized, explicitly initiated workflow that reads a Catho Kristal recognition roster, resolves unambiguous local Wikidata persons, collects indexed `P50` work relations, then attempts the separate **verified full-record extraction** stage.

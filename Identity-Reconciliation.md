@@ -1,3 +1,5 @@
+> **Skope 1.0 RC1:** the reviewed-identity workflow is unchanged in authority: it records local reviewer decisions, not an approved diK crosswalk. The newly bundled EncyK pull is for *completed QID inventories*, not automatic identity acceptance.
+
 # Individual identity reconciliation
 
 Skope 0.14.3 introduced an independent review workflow for unresolved persons in an **existing** Catho author campaign. It does not rerun the campaign or edit its input files.

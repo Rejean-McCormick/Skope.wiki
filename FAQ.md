@@ -1,3 +1,13 @@
+> **Current integration:** Skope `1.0.0-rc.1` includes EncyK code and a local **EncyK Intake** panel, but imported QID ZIPs remain noncanonical inventories and the separate EncyK Manager still requires verified `D:` junctions. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
+### Is EncyK a separate code checkout in Skope 1.0 RC1?
+
+No. EncyK `0.14.0` source is bundled at `encyk/` within the Skope code repository; **the data and evidence still live on `D:`** and the advanced Manager is a separate GUI.
+
+### Can the new EncyK Intake button publish a Kristal?
+
+No. It imports an explicitly confirmed **completed QID inventory** into immutable noncanonical external intake, not original full Wikidata JSON or an approved diK / Authoring Kit release.
+
 # Frequently asked questions
 
 ### Can Skope enrich 104 Kristals without a separate bridge?
@@ -12,7 +22,7 @@ No. `suggest-draft` uses bounded exact name hits to produce **unverified** worki
 
 Not with original claims and references. The index supports discovery; `portfolio acquire` needs a verified full dump, working source profile and fast random-access locator. It will not download the dump automatically.
 
-### Can I publish the new Kristals automatically from Skope 0.15?
+### Can I publish the new Kristals automatically from Skope 1.0 RC1?
 
 No. `propose` writes working full-claim proposals, not canonical KAs or new Kristal versions. diK and the Authoring Kit are still separate validation/publication steps.
 
@@ -70,4 +80,4 @@ Not as configured. The service enforces loopback access and has no intended publ
 
 ### Which release is this wiki for?
 
-Source/backend release **0.15.0-alpha.1** (`pyproject.toml`: `0.15.0a1`). Historical README sections still mention older milestones. See [Known Limitations](Known-Limitations).
+Current source/backend **`1.0.0-rc.1`** (`VERSION` and `skope/api.py`); packaging metadata **`1.0.0rc1`**. The `0.15.0-alpha.1` release is the retained Skope feature baseline and `encyk/` contains EncyK `0.14.0`. See [Versioning and Migration](Versioning-and-Migration).

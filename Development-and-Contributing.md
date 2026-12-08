@@ -1,3 +1,5 @@
+> **RC1 source layout:** this is now a **unified Skope + bundled EncyK source repository**: `skope/` preserves the browser, CLI and portfolio, while `encyk/` contains EncyK 0.14 engine, GUI and contracts. The source data remains external on `D:`. Changes to the EncyK pull must preserve its immutable intake and distinct evidence/handoff authority; see [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # Development and contributing
 
 Skope is an MIT-licensed standalone Python package that serves a small client-side HTML/JS/CSS UI. Treat data integrity and explicit human approvals as part of the public interface contract.

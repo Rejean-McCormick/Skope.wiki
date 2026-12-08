@@ -1,4 +1,13 @@
+> **RC1 addition:** bundled `encyk/` includes the `encyk.skope-pull/1.0` contract, which stores a *validated completed QID inventory ZIP*, its QID JSONL and an immutable receipt under EncyK external intake on `D:`. This is not a new original-source record format or a canonical Kristal write. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # Data model and file formats
+
+## Snapshot contract reference
+
+[Contract shapes in the snapshot](Snapshot-Contract-Reference). Scope, pull and evidence handoff remain separate; no direct claim verification or owner adoption.
+
+**Snapshot references:** `contracts/scope.recipe.schema.json`, `encyk/00_system/contracts/skope-pull/1.0.0/receipt.schema.json`, `encyk/00_system/contracts/source-evidence-handoff/2.0.0/schema.json`.
+
 
 ## Input: finalized discovery index
 

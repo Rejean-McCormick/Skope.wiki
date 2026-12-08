@@ -1,36 +1,40 @@
-# Versions, history and migration
+# Versions, compatibility and safe migration
 
-**Current code snapshot:** standalone **Skope 0.15.0-alpha.1** (`VERSION`, server constant and Windows launcher). Historical materials are included so maintainers can understand compatibility and safe overlays.
+**Current repository candidate:** `1.0.0-rc.1` (file `VERSION`, `skope/api.py::SERVER_RELEASE`) / package metadata `1.0.0rc1` (PEP 440, `pyproject.toml`). This is a **code-only integration** of Skope `0.15.0-alpha.1` and EncyK `0.14.0` under `encyk/`, not a certified Windows production upgrade.
 
-| Version | Main milestone | Migration implication |
+| Milestone | Significance | Current interpretation |
 | --- | --- | --- |
-| 0.13.x integrated | Skope embedded in EncyK pipelines | Historical code/data contract; not the current standalone runtime |
-| 0.14.0 | Standalone split from EncyK checkout | Own `skope/` package and scope library; uses existing data files |
-| 0.14.1 | One launcher + selectable local Kristal | Remove obsolete Catho-specific launcher; keep local settings and data |
-| 0.14.2 | Scope Explorer overlay/dashboard | UX-only overlay; existing graph and acquisition workflows retained |
-| 0.14.3 | Individual identity reconciliation | Separate review database and audit; no source roster mutation |
-| 0.14.4 | Batch identity triage and research navigation | Rank, stage unverified proposals, export reviewer CSV, attest + atomic commit |
-| 0.15.0-alpha.1 | Native v11 Kristal portfolio enrichment (CLI) | Inventories, bounded name discovery, draft/reviewed seeds, verified-source acquisition and claim proposals; **no canonical publication** |
+| 0.13.x | Skope as an integrated EncyK feature | Historical compatibility reference |
+| 0.14.0–0.14.4 | Standalone Skope, scope explorer, review and batch triage | Existing Skope features remain in the 1.0 candidate |
+| 0.15.0-alpha.1 | Native v11 Kristal portfolio CLI | Its implementation is retained in `skope/portfolio.py` |
+| EncyK 0.14.0 | Existing source acquisition, Manager and evidence contracts | Code now bundled as `encyk/`, data still outside the repository |
+| **1.0.0-rc.1** | Unified code + browser EncyK Intake panel / `encyk.skope-pull/1.0` | Explicit noncanonical QID import; no automatic D: migration or canon write |
 
-### Package metadata
+## Unified source release baseline
 
-This release aligns `VERSION` and `skope/api.py::SERVER_RELEASE` to `0.15.0-alpha.1`, and `pyproject.toml` to `0.15.0a1` (PEP 440). Historical README headings describe older milestones; the appended 0.15 section and dedicated release notes describe current features. The browser UI is unchanged aside from version reporting; portfolio workflows remain CLI only.
+> Source: `docs/UNIFIED_1_0_OPERATIONS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
 
-## Safe upgrade procedure
+### Current version and layout
 
-1. Stop old server(s) using port `8767`.
-2. Preserve data on `D:` and local/ignored settings on `C:`.
-3. Extract updated standalone code into `C:\mycode\Skope` (not an EncyK code checkout), merging code files as intended.
-4. Use **only** `Start_Skope.cmd`; remove obsolete `Start_Skope_Catho.cmd` *if present*.
-5. Restart Python and hard refresh the browser (`Ctrl+F5`).
-6. Check `/api/config`, `/api/scope-profiles/catalog`, `/api/meta` and `/api/diagnostics/reader`.
-7. Test on fixtures before starting long work; no data migration or full dump scan is implied by upgrade.
-8. Use a new `--work` directory for each new portfolio input/index identity; do not reuse state from a changed ZIP or source. `Run_Portfolio_Prepare.cmd` defaults to `portfolio-work/` and will refuse a changed source in the same directory.
+- `VERSION = 1.0.0-rc.1`, `pyproject.toml` has PEP 440 `1.0.0rc1`, and `skope/api.py` reports `SERVER_RELEASE = "1.0.0-rc.1"`.
+- Skope research features originate from `0.15.0-alpha.1` and run under `skope/` (browser, API, CLI, portfolio).
+- EncyK `0.14.0` source and its contracts now reside under `encyk/`; this does **not** automatically create/migrate a data root.
+- Existing source dump, compact index, verified manifests, fast locator, jobs and evidence are external under `D:\EncyKlopedia` or a deliberately configured equivalent.
 
-## Compatibility contract
+## Safe Windows candidate installation
 
-Skope owns `skope/fastio.py` and `skope/scope_common.py`, but **consumes** historical EncyK compact SQLite and sidecar formats. Compatibility means it reads supported, already-prepared formats; it does **not** promise to create them. Historical on-D QID job/evidence locations are retained.
+1. **Back up the existing Skope and EncyK code folders**, and retain independent backups of all source data and evidence on `D:`. Close the old Skope server and EncyK Manager.
+2. Place `skope/`, `encyk/`, `config/`, `scopes/`, `Start_Skope.cmd`, `Start_EncyK_Manager.cmd` and the rest of the unified repository together at the target code root. **Never extract the code bundle over `D:\EncyKlopedia`.**
+3. Confirm that the configured Python 3.12 interpreter exists, and that `D:\EncyKlopedia\30_working\wikidata\wikidata.compact.sqlite` is already finalized.
+4. Run `Start_Skope.cmd`, inspect `GET /api/config` for `server_release: 1.0.0-rc.1` and `GET /api/encyk/status` for code/contract presence. Refresh browser assets after upgrading.
+5. The optional native EncyK Manager is launched **separately** with `Start_EncyK_Manager.cmd`, *only after* reviewing and explicitly applying any required existing-data junction configuration; see [Unified EncyK Intake](Unified-EncyK-Intake).
+6. Verify local profiles, index and dump-reader preflight before collection. Run fixture tests first. **Do not** assume that the candidate is safe as a wholesale Windows/D: replacement without production qualification.
 
-## Release hygiene recommendation
+## Data and authority contracts
 
-For the next tag, align `pyproject.toml`, `README.md`, `README_FR.md`, `VERSION` and API release constant. Document migration checks explicitly, without modifying existing evidence. See [Known Limitations](Known-Limitations).
+- This candidate does not include or move the original data on `D:`; no dump scan, new global index build or canon publication occurs merely from starting Skope.
+- Historical Skope/EncyK working paths and identity snapshots must be preserved and audited if migrating operational workflows. `skope/fastio.py` still consumes a prebuilt locator and verified full source.
+- A Skope QID inventory is selection intent, not a complete original evidence record. `encyk.skope-pull/1.0` imports it to an **external intake**, without creating a frozen EncyK scope or triggering the separate `encyk.source-evidence-handoff/2.0.0` approval.
+- An EncyK data junction links code directories to **existing** `D:` data. It must not be used to silently create or overwrite those directories.
+
+Historical French and standalone documents are kept for reference; treat `docs/README_STANDALONE_014_ARCHIVE.md`, `docs/README_FR_STANDALONE_ARCHIVE.md`, `RELEASE_0_15_0_ALPHA1.md` and `MIGRATION_STANDALONE.md` as **past-release material**. For current procedures use the root README, [Installation](Installation) and [Unified EncyK Intake](Unified-EncyK-Intake).

@@ -1,8 +1,18 @@
-# Native portfolio enrichment — Skope 0.15.0-alpha.1
+> **RC1 integration note:** This portfolio CLI is preserved from the `0.15.0-alpha.1` Skope baseline. EncyK `0.14.0` source is now bundled under `encyk/`, but **portfolio proposals do not become EncyK source evidence or diK/Authoring Kit canonical facts automatically**. The browser's new EncyK Intake action imports a *completed QID collection ZIP*, not portfolio claim proposals. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
+# Native portfolio enrichment — Skope 1.0.0-rc.1 (retained from 0.15)
 
 Skope can prepare research enrichment across a **portfolio of Kristal Framework v11 projects**, using the same local Wikidata index and existing verified full-source reader as other Skope workflows. The feature is **built into Skope**, not a separately installed Skope–diK bridge.
 
 > **Current delivery: native CLI, not a browser dashboard.** This pipeline produces candidates, full-source evidence and *proposals*. It does not alter a Kristal canon, issue approved diK `exactMatch` records or publish an Authoring Kit release.
+
+## Unified portfolio and evidence boundary
+
+> Source: `docs/UNIFIED_1_0_OPERATIONS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Portfolio research and evidence
+
+Run `python -m skope portfolio --help` or drag a v11 ZIP onto `Run_Portfolio_Prepare.cmd` for the initial review CSV. Portfolio inventory, candidate search, draft/reviewer stages, verified `acquire` and `propose` are independent steps. The compact index cannot supply original claim IDs, qualifiers or references: full claims require a pre-verified dump and ready random-access locator. No diK/Authoring Kit publication is automated. A portfolio proposal should never be treated as the output of EncyK Intake.
 
 ## Boundaries and ownership
 
@@ -21,7 +31,7 @@ Skope owns *research* and *source acquisition*; diK owns semantic identities and
 
 ## Prerequisites
 
-- Skope **0.15.0-alpha.1**, Python **3.11+** (bundled Windows `.cmd` expects Python **3.12** at its configured path).
+- Skope **1.0.0-rc.1**, Python **3.11+** (bundled Windows `.cmd` expects Python **3.12** at its configured path).
 - A ZIP or folder of v11 Kristal projects, with `.kristal/v11/dik.project.json` and curated dictionary JSON under `.kristal/v11/dictionaries/`.
 - An already-finalized EncyK `wikidata.compact.sqlite` index for *discovery*. Skope does **not** create or modify it.
 - For raw acquisition, a configured Skope extraction profile pointing to the **already verified original Wikidata dump** and functioning random-access locator/reader. The compact index alone is **not sufficient** for claim-level evidence.
@@ -97,6 +107,6 @@ The 0.15.0-alpha.1 release notes report a read-only inventory of **104 projects*
 1. Actual production run against your Windows `D:` index and verified full dump, with time/resource benchmarks.
 2. Alternative scope/seed generation for sparsely labeled Kristals.
 3. Transactional handoff of reviewed mappings to diK and validated canonical publication by the Authoring Kit.
-4. A native browser dashboard for portfolio jobs (the browser's existing individual scope workflows remain separate).
+4. A native browser dashboard for portfolio jobs (the browser includes a separate **EncyK Intake** panel for completed QID inventories, **not** for v11 portfolio jobs).
 
 Continue with [Portfolio CLI Reference](Portfolio-CLI-Reference), [Full-Record Extraction](Full-Record-Extraction), [Data Formats](Data-Formats), [Safety and Provenance](Safety-and-Provenance), and [Known Limitations](Known-Limitations).

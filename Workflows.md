@@ -1,4 +1,21 @@
+> **RC1 workflow addition:** after a **completed** large QID collection, the local Skope browser can explicitly import its ZIP into **noncanonical EncyK external intake** using **EncyK Intake**. This is not full original-source evidence or a canonical pipeline. See [Unified EncyK Intake](Unified-EncyK-Intake).
+
 # End-to-end workflows
+
+## Current intake and evidence workflows
+
+> Source: `docs/UNIFIED_1_0_OPERATIONS.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Browser EncyK Intake (noncanonical)
+
+- Supported new routes: `GET /api/encyk/status` and `POST /api/encyk/pull` (same-origin JSON, `confirmed: true`, completed 32-lowercase-hex job ID).
+- The bridge reads the completed Skope ZIP, validates its QID list, ordering, count and checksums, and writes **immutable external intake** under `D:\EncyKlopedia\20_evidence\external-intake\skope\<job-id>\` (based on `ENCYK_DATA_ROOT` when configured).
+- An exact repeat can report `already_imported`; conflicting bytes are refused. This is **not** original source JSON, a frozen scope, a canonical Kristal fact, nor an automatic Médiathèque handoff.
+- The separate `encyk.source-evidence-handoff/2.0.0` contract remains an independently reviewed action.
+
+### Portfolio research and evidence
+
+Run `python -m skope portfolio --help` or drag a v11 ZIP onto `Run_Portfolio_Prepare.cmd` for the initial review CSV. Portfolio inventory, candidate search, draft/reviewer stages, verified `acquire` and `propose` are independent steps. The compact index cannot supply original claim IDs, qualifiers or references: full claims require a pre-verified dump and ready random-access locator. No diK/Authoring Kit publication is automated. A portfolio proposal should never be treated as the output of EncyK Intake.
 
 ## A. Explore without collecting
 

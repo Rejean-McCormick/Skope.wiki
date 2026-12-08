@@ -1,3 +1,3 @@
-[Home](Home) · [Getting Started](Getting-Started) · [Portfolio](Portfolio-Enrichment) · [API](API-Reference) · [Safety](Safety-and-Provenance) · [Français](Accueil-FR)
+[Home](Home) · [Getting Started](Getting-Started) · [EncyK Intake](Unified-EncyK-Intake) · [Portfolio](Portfolio-Enrichment) · [API](API-Reference) · [Safety](Safety-and-Provenance)
 
-*Standalone Skope 0.15.0-alpha.1 · local/offline-first research tool · working outputs require human review · no automatic Kristal canon writes.*
+*Skope 1.0.0-rc.1 · code-integrated EncyK 0.14 · local research candidate, not Windows/D: production qualified · no automatic canonical publication.*
