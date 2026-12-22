@@ -1,3 +1,7 @@
+<!-- koa-sentient-linguistic-20261221:begin -->
+- [[SenTient et ressources linguistiques|SenTient-et-ressources-linguistiques]]
+<!-- koa-sentient-linguistic-20261221:end -->
+
 **Skope 1.0.0-rc.1**
 
 - [Home](Home)

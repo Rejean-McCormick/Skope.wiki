@@ -1,3 +1,7 @@
+<!-- koa-sentient-linguistic-20261221:begin -->
+> **Orientation linguistique (21 décembre 2026, candidate).** Découverte, extraction de sources structurées Wikidata, scopes et propositions; ne possède ni l’alignement canonique ni la grammaire. Voir [[SenTient-et-ressources-linguistiques]] pour la cible, les limites et les routes vers les sources propriétaires.
+<!-- koa-sentient-linguistic-20261221:end -->
+
 > **RC1 distinction:** `POST /api/encyk/pull` now allows a completed Skope QID inventory to be imported into **noncanonical EncyK external intake** through a guarded local browser action. This is separate from the legacy **working proposal ZIP**, separate from verified full-source extraction, and separate from `encyk.source-evidence-handoff/2.0.0` downstream review. See [Unified EncyK Intake](Unified-EncyK-Intake).
 
 ## Educational policy pilot — cross-repository declaration check (V11)
