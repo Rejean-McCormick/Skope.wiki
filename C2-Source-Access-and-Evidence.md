@@ -4,6 +4,10 @@
 
 # C2 Source Access and Evidence
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The existing skope.db find/node path is the owner reader. Its normalization and the producer normalization must be reconciled; language witnesses and truncation/cutoff are explicit requirements to extend and qualify. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 **December 7, 2026 snapshot review.** Skope 1.0.0-rc.1 retains the unified code candidate; the C2 source-first adapter distinguishes indexed discovery from actual full source evidence.
 
 `skope.source_access` uses existing `db`, `scope_common` and `fastio` paths for read-only indexed Wikidata discovery and full records. Exact Wikipedia page/revision reading is adapted from EncyK V9 References.read. Indexed XML is checked against page ID, title, namespace, revision and bytes. Source metadata stays pinned during reads; the producer hashes records and documents.

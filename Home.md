@@ -4,6 +4,12 @@
 
 # Skope Wiki — 1.0.0-rc.1
 
+<!-- koa-wiki-source-review-20261223:begin -->
+> **Source review — 23 December 2026.** The 23 December note confirms the physical name-index route, separate from unindexed legacy entity label scans.
+>
+> **Version/scope: ** 1.0.0-rc.1 (unified local research candidate). See [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23) for sources, limitations and dated evidence.
+<!-- koa-wiki-source-review-20261223:end -->
+
 > **December 7, 2026 snapshot update.** Skope 1.0.0-rc.1 retains the unified code candidate; the C2 source-first adapter distinguishes indexed discovery from actual full source evidence.
 
 - [C2 Source Access and Evidence](C2-Source-Access-and-Evidence)

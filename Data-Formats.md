@@ -2,6 +2,10 @@
 
 # Data model and file formats
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The owner inventory records the compact Wikidata table name(entity_id, lang, name_kind, value, norm) with idx_name_norm(norm). It is distinct from entity.label_fr/en and does not represent all 82 V6 inverse databases. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 ## Snapshot contract reference
 
 [Contract shapes in the snapshot](Snapshot-Contract-Reference). Scope, pull and evidence handoff remain separate; no direct claim verification or owner adoption.

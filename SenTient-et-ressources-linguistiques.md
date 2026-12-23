@@ -1,5 +1,9 @@
 # Skope — SenTient et les ressources linguistiques
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** Reuse existing sources and indexes read-only; do not repeat ingestion, rebuild global SQLite or promote candidate external references. C2 remains source-first and requires owned source evidence. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 **Cible candidate — 21 décembre 2026.** Découverte, extraction de sources structurées Wikidata, scopes et propositions; ne possède ni l’alignement canonique ni la grammaire.
 
 ## État actuel
